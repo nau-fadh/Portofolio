@@ -60,8 +60,8 @@ const Skills: React.FC = () => {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-gray-500 border-opacity-10 pb-8">
           <div className="fade-in visible">
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text">
-              TECHNICAL <span className="gradient-text">ABILITIES</span>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text uppercase">
+              {t('skills_title_1')} <span className="gradient-text">{t('skills_title_2')}</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">

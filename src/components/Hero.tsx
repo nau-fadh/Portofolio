@@ -32,7 +32,7 @@ const Hero: React.FC = () => {
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-opacity-30">
-      <div className="container mx-auto px-6 relative z-10 min-h-screen flex flex-col justify-between py-12">
+      <div className="container mx-auto px-6 relative z-10 min-h-screen flex flex-col justify-between pt-12 pb-28 md:pb-36">
         
         {/* TOP ROW: Brutalist Corner Tags */}
         <div className="flex justify-between items-center w-full uppercase tracking-widest text-xs font-bold opacity-60">
@@ -43,7 +43,9 @@ const Hero: React.FC = () => {
         {/* MIDDLE ROW: Big Typography & Layered Center Photo */}
         <div className="relative w-full flex justify-center items-center my-auto flex-grow h-[450px] md:h-[550px]">
           {/* Giant Background Text */}
-          <h1 className="giant-bg-text select-none">PORTOFOLIO</h1>
+          <h1 className="giant-bg-text select-none">
+            {language === 'id' ? 'PORTOFOLIO' : 'PORTFOLIO'}
+          </h1>
 
           {/* Interactive Physics ID Card */}
           <IDCard />
@@ -81,7 +83,7 @@ const Hero: React.FC = () => {
 
           {/* Right Corner: Name and Professional Branding */}
           <div className="text-left md:text-right space-y-1">
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-text">
               Naufal Fadhlurrohman
             </h2>
             <p className="gradient-text font-bold text-sm md:text-base tracking-wide uppercase">

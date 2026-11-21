@@ -2,8 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { useLanguage } from '../context/LanguageContext';
 
 const IDCard: React.FC = () => {
+  const { language } = useLanguage();
   const cardRef = useRef<HTMLDivElement | null>(null);
   const stringRef = useRef<HTMLDivElement | null>(null);
   const [flipped, setFlipped] = useState(false);
@@ -145,9 +147,12 @@ const IDCard: React.FC = () => {
                 unoptimized
               />
             </div>
-            {/* Indikator Geser/Klik Kecil Modern di Bagian Bawah Kartu */}
-            <div className="absolute bottom-3 left-0 right-0 text-center text-[9px] font-mono tracking-widest text-gray-500 uppercase">
-              <i className="fas fa-sync-alt animate-spin-slow mr-1"></i> Click to Flip Card
+            {/* Indikator Geser/Klik Kecil Modern di Bagian Bawah Kartu dengan Pill Gelap Berkontras Tinggi */}
+            <div className="absolute bottom-3 left-0 right-0 flex justify-center pointer-events-none px-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[9px] font-mono tracking-wider text-white shadow-lg border border-white/15 uppercase">
+                <i className="fas fa-sync-alt animate-spin-slow text-[8px] text-cyan-400"></i>
+                <span>{language === 'id' ? 'Klik untuk Membalik' : 'Click to Flip'}</span>
+              </span>
             </div>
           </div>
 

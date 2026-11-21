@@ -1271,9 +1271,28 @@ kbd {
   color: #1f2937;
 }
 
-.light #main-header .bg-card-bg {
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+.light #main-header {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.light #main-header > div {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light #contact input,
+.light #contact textarea {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-color: #d1d5db !important;
+}
+
+.light #contact input::placeholder,
+.light #contact textarea::placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
 }
 
 .light .bento-icon {

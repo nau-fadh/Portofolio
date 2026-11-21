@@ -151,7 +151,7 @@ const Projects: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-gray-500 border-opacity-10 pb-8">
           <div className="fade-in visible">
             <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text">
-              FEATURED <span className="gradient-text">PROJECTS</span>
+              {t('projects_title_1')} <span className="gradient-text">{t('projects_title_2')}</span>
             </h2>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 max-w-xl">
@@ -200,11 +200,11 @@ const Projects: React.FC = () => {
                             className="w-full h-full object-cover project-img"
                             unoptimized
                           />
-                          <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 bg-gray-900 bg-opacity-80 rounded-md text-cyan-400 border border-cyan-500 border-opacity-30">
-                            {proj.tag}
-                          </span>
                         </div>
                         <div className="p-6">
+                          <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 mb-2.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 rounded-md">
+                            {proj.tag}
+                          </span>
                           <h3 className="text-xl font-bold mb-3 text-text tracking-tight">
                             {title}
                           </h3>

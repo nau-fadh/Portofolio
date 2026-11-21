@@ -63,7 +63,7 @@ export const ProjectShowreelModal: React.FC<ProjectShowreelModalProps> = ({
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#4cc9f0]" />
             <span className="text-xs font-mono font-bold tracking-widest uppercase text-cyan-300">
-              REMOTION // PROJECT SHOWREEL
+              PROJECT SHOWREEL
             </span>
           </div>
 

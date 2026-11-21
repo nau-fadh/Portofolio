@@ -22,8 +22,8 @@ const Experience: React.FC = () => {
         {/* HEADER SECTION */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-gray-500 border-opacity-10 pb-8">
           <div className="fade-in visible">
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-white">
-              PROFESSIONAL <span className="gradient-text">JOURNEY</span>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text uppercase">
+              {t('exp_section_title_1')} <span className="gradient-text">{t('exp_section_title_2')}</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">
@@ -393,7 +393,7 @@ const Experience: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
                   <span className="text-xs font-mono font-bold uppercase tracking-widest opacity-80">
-                    REMOTION // CAREER TIMELINE STORY (12s)
+                    CAREER TIMELINE STORY
                   </span>
                 </div>
                 <span className="text-[11px] font-mono opacity-60">

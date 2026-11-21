@@ -70,11 +70,11 @@ const Contact: React.FC = () => {
   return (
     <>
       {/* ======================== COMPACT CONTACT SECTION ======================== */}
-      <section id="contact" className="py-20 relative overflow-hidden bg-gray-950 border-t border-white border-opacity-5">
+      <section id="contact" className="py-20 relative overflow-hidden bg-bg border-t border-white/5">
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="max-w-xl mx-auto space-y-8 fade-in visible">
             <div>
-              <h3 className="text-3xl font-black text-white uppercase tracking-tight">
+              <h3 className="text-3xl font-black text-text uppercase tracking-tight">
                 {t('contact_title_main')}
               </h3>
               <p className="text-gray-400 text-xs mt-2">
@@ -85,7 +85,7 @@ const Contact: React.FC = () => {
             </div>
 
             {/* FORMULIR KONTAK INTERAKTIF */}
-            <form onSubmit={handleSubmit} className="space-y-4 text-left bg-[#16213e]/30 p-6 rounded-2xl border border-white/5 shadow-2xl backdrop-blur-md">
+            <form onSubmit={handleSubmit} className="space-y-4 text-left card p-6 rounded-2xl shadow-xl backdrop-blur-md">
               <div>
                 <label htmlFor="form-name" className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
                   {language === 'id' ? 'Nama Lengkap' : 'Full Name'}
@@ -97,7 +97,7 @@ const Contact: React.FC = () => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder={language === 'id' ? 'Masukkan nama Anda' : 'Enter your name'}
                   required
-                  className="w-full bg-[#0d1117] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50 focus:bg-[#0d1117]/80 transition-all font-mono"
+                  className="w-full bg-[#0d1117] border border-gray-500/20 rounded-xl px-4 py-3 text-sm text-text placeholder:text-gray-500 placeholder:opacity-80 focus:outline-none focus:border-cyan-400/60 transition-all font-mono"
                 />
               </div>
 
@@ -112,7 +112,7 @@ const Contact: React.FC = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={language === 'id' ? 'Masukkan email Anda' : 'Enter your email'}
                   required
-                  className="w-full bg-[#0d1117] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50 focus:bg-[#0d1117]/80 transition-all font-mono"
+                  className="w-full bg-[#0d1117] border border-gray-500/20 rounded-xl px-4 py-3 text-sm text-text placeholder:text-gray-500 placeholder:opacity-80 focus:outline-none focus:border-cyan-400/60 transition-all font-mono"
                 />
               </div>
 
@@ -127,7 +127,7 @@ const Contact: React.FC = () => {
                   placeholder={language === 'id' ? 'Tulis pesan Anda di sini...' : 'Write your message here...'}
                   rows={4}
                   required
-                  className="w-full bg-[#0d1117] border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50 focus:bg-[#0d1117]/80 transition-all resize-none font-mono"
+                  className="w-full bg-[#0d1117] border border-gray-500/20 rounded-xl px-4 py-3 text-sm text-text placeholder:text-gray-500 placeholder:opacity-80 focus:outline-none focus:border-cyan-400/60 transition-all resize-none font-mono"
                 />
               </div>
 
@@ -161,9 +161,11 @@ const Contact: React.FC = () => {
             </form>
 
             <div className="relative flex py-2 items-center">
-              <div className="flex-grow border-t border-white/5"></div>
-              <span className="flex-shrink mx-4 text-gray-600 text-xs font-mono">OR REACH OUT VIA</span>
-              <div className="flex-grow border-t border-white/5"></div>
+              <div className="flex-grow border-t border-gray-500/10"></div>
+              <span className="flex-shrink mx-4 text-gray-500 text-xs font-mono uppercase">
+                {language === 'id' ? 'ATAU HUBUNGI SAYA LEWAT' : 'OR REACH OUT VIA'}
+              </span>
+              <div className="flex-grow border-t border-gray-500/10"></div>
             </div>
 
             {/* Clean Horizontal Social Cards Bar */}
@@ -172,7 +174,7 @@ const Contact: React.FC = () => {
                 href="https://www.linkedin.com/in/naufal-fadhlurrohman21/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-xl bg-[#16213e] border border-white border-opacity-5 flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:border-cyan-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
+                className="w-11 h-11 rounded-xl card flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:border-cyan-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
                 title="LinkedIn"
               >
                 <i className="fab fa-linkedin-in"></i>
@@ -181,7 +183,7 @@ const Contact: React.FC = () => {
                 href="https://github.com/naufalfadh"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-xl bg-[#16213e] border border-white border-opacity-5 flex items-center justify-center text-gray-400 hover:text-purple-400 hover:border-purple-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
+                className="w-11 h-11 rounded-xl card flex items-center justify-center text-gray-400 hover:text-purple-400 hover:border-purple-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
                 title="GitHub"
               >
                 <i className="fab fa-github"></i>
@@ -190,14 +192,14 @@ const Contact: React.FC = () => {
                 href="https://wa.me/6282121686379/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-xl bg-[#16213e] border border-white border-opacity-5 flex items-center justify-center text-gray-400 hover:text-emerald-400 hover:border-emerald-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
+                className="w-11 h-11 rounded-xl card flex items-center justify-center text-gray-400 hover:text-emerald-400 hover:border-emerald-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
                 title="WhatsApp"
               >
                 <i className="fab fa-whatsapp"></i>
               </a>
               <a
                 href="mailto:fadlurahman03@gmail.com"
-                className="w-11 h-11 rounded-xl bg-[#16213e] border border-white border-opacity-5 flex items-center justify-center text-gray-400 hover:text-red-400 hover:border-red-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
+                className="w-11 h-11 rounded-xl card flex items-center justify-center text-gray-400 hover:text-red-400 hover:border-red-500/30 hover:scale-110 transition-all shadow-md cursor-pointer"
                 title="Email"
               >
                 <i className="fas fa-envelope"></i>
@@ -208,7 +210,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* FOOTER */}
-      <footer className="py-8 border-t border-white border-opacity-5 bg-[#1a1a2e]">
+      <footer className="py-8 border-t border-gray-500/10 bg-bg">
         <div className="w-full px-4 md:px-6 text-left">
           <p className="text-xs text-gray-500 font-mono">
             {t('footer_copyright')} All Rights Reserved.

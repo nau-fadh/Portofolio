@@ -35,11 +35,15 @@ const Header: React.FC = () => {
   return (
     <header
       id="main-header"
-      className={`fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 w-[92%] max-w-2xl transition-all duration-300 ${
-        scrolled ? 'scrolled bg-card-bg/95 border-opacity-20' : ''
-      }`}
+      className="fixed bottom-4 sm:bottom-6 left-1/2 transform -translate-x-1/2 z-50 w-[92%] max-w-2xl bg-transparent pointer-events-none transition-all duration-300"
     >
-      <div className="w-full bg-card-bg bg-opacity-80 backdrop-blur-xl rounded-2xl border border-white border-opacity-5 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.3)] flex items-center justify-between gap-2 transition-colors duration-300">
+      <div
+        className={`w-full pointer-events-auto backdrop-blur-xl rounded-2xl border p-2 transition-all duration-300 flex items-center justify-between gap-2 ${
+          scrolled
+            ? 'bg-card-bg/95 border-gray-500/20 shadow-[0_20px_50px_rgba(0,0,0,0.25)]'
+            : 'bg-card-bg/85 border-white/10 dark:border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.2)]'
+        }`}
+      >
         {/* Brand Indicator */}
         <a
           href="#home"

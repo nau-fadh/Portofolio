@@ -38,7 +38,7 @@ const AVATAR_EMOJIS: Record<string, string> = {
 };
 
 const DinoGame: React.FC = () => {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const scoreSpanRef = useRef<HTMLSpanElement | null>(null);
@@ -443,11 +443,19 @@ const DinoGame: React.FC = () => {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-8 fade-in visible">
-          <h2 className="text-3xl md:text-4xl font-black text-white">
-            OFFLINE <span className="gradient-text">ARCADE STATION</span>
+          <h2 className="text-3xl md:text-4xl font-black text-text uppercase">
+            {t('arcade_title_1')} <span className="gradient-text">{t('arcade_title_2')}</span>
           </h2>
           <p className="text-gray-400 text-xs md:text-sm mt-2">
-            Need a break? Press <kbd className="px-2 py-1 bg-gray-800 rounded text-xs border border-gray-700 text-white font-mono">SPACE</kbd> or tap the screen to jump!
+            {language === 'id' ? (
+              <>
+                Butuh istirahat sejenak? Tekan <kbd className="px-2 py-1 bg-gray-800 rounded text-xs border border-gray-700 text-white font-mono">SPACE</kbd> atau ketuk layar untuk melompat!
+              </>
+            ) : (
+              <>
+                Need a break? Press <kbd className="px-2 py-1 bg-gray-800 rounded text-xs border border-gray-700 text-white font-mono">SPACE</kbd> or tap the screen to jump!
+              </>
+            )}
           </p>
         </div>
 
@@ -633,16 +641,16 @@ const DinoGame: React.FC = () => {
                     <div className="text-gray-600 text-center py-8">Loading records...</div>
                   ) : (
                     leaderboard.filter((entry) => entry && entry.name && typeof entry.score === 'number').map((entry, idx) => (
-                      <div key={idx} className="flex justify-between items-center py-1.5 border-b border-white/5 last:border-b-0 font-mono">
-                        <div className="flex items-center gap-2 max-w-[65%]">
+                      <div key={idx} className="flex justify-between items-center py-1.5 border-b border-white/5 last:border-b-0 font-mono gap-2">
+                        <div className="flex items-center gap-2 max-w-[58%] min-w-0">
                           <span className={`w-4 text-center font-black flex-shrink-0 ${idx === 0 ? 'text-yellow-400' : idx === 1 ? 'text-gray-400' : idx === 2 ? 'text-amber-600' : 'text-gray-600'}`}>
                             {idx + 1}
                           </span>
                           <span className="font-bold text-white truncate" title={entry.name}>{entry.name}</span>
                         </div>
-                        <div className="flex items-center gap-3 flex-shrink-0">
+                        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 ml-auto">
                           <span className="text-cyan-400 font-bold font-mono">{String(entry.score).padStart(5, '0')}</span>
-                          <span className="text-[9px] text-gray-600">{entry.date}</span>
+                          <span className="text-[9px] text-gray-500 whitespace-nowrap">{entry.date}</span>
                         </div>
                       </div>
                     ))

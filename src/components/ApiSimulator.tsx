@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface MockResponse {
   status: string;
@@ -61,6 +62,7 @@ const apiMockDatabase: Record<string, MockResponse> = {
 };
 
 const ApiSimulator: React.FC = () => {
+  const { language, t } = useLanguage();
   const [activeKey, setActiveKey] = useState<string>('get-profile');
   const [loading, setLoading] = useState<boolean>(false);
   const [outputHtml, setOutputHtml] = useState<string>('');
@@ -92,11 +94,11 @@ const ApiSimulator: React.FC = () => {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 fade-in visible">
-          <h2 className="text-3xl md:text-4xl font-black text-white">
-            INTERACTIVE <span className="gradient-text">BACKEND SIMULATOR</span>
+          <h2 className="text-3xl md:text-4xl font-black text-text uppercase">
+            {t('sim_title_1')} <span className="gradient-text">{t('sim_title_2')}</span>
           </h2>
           <p className="text-gray-400 text-xs md:text-sm mt-3">
-            Click the endpoints below to simulate live .NET Web API requests and inspect real-time system responses.
+            {t('sim_description')}
           </p>
         </div>
 
@@ -106,7 +108,7 @@ const ApiSimulator: React.FC = () => {
           {/* LEFT: Endpoint Controller */}
           <div className="lg:col-span-4 flex flex-col gap-3 justify-center fade-in visible">
             <span className="text-xs font-bold tracking-wider text-gray-500 uppercase px-1 mb-1">
-              Select Endpoint:
+              {language === 'id' ? 'Pilih Endpoint:' : 'Select Endpoint:'}
             </span>
 
             <button
