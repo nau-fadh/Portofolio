@@ -147,25 +147,32 @@ const Projects: React.FC = () => {
     <section id="projects" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
 
-        {/* HEADER SECTION */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-gray-500 border-opacity-10 pb-8">
-          <div className="fade-in visible">
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text">
-              {t('projects_title_1')} <span className="gradient-text">{t('projects_title_2')}</span>
-            </h2>
+        {/* HEADER SECTION (AWWWARDS EDITORIAL DIRECTORY STYLE) */}
+        <div className="mb-16 border-b border-gray-500/15 pb-8">
+          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-primary mb-3">
+            <span>{'03 // SELECTED WORKS DIRECTORY'}</span>
+            <span className="hidden sm:inline text-gray-400">REMOTION 4.0 SHOWREEL ENABLED</span>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 max-w-xl">
-            <p className="text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">
-              {t('projects_description')}
-            </p>
-            <button
-              type="button"
-              onClick={() => openShowreel(null)}
-              className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 hover:from-cyan-500/25 hover:to-blue-500/25 border border-cyan-400/35 text-cyan-400 text-xs font-bold tracking-wide transition-all cursor-pointer shadow-sm"
-            >
-              <i className="fas fa-play text-[10px]"></i>
-              <span>{language === 'id' ? 'Tonton Showreel' : 'Watch Showreel'}</span>
-            </button>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="fade-in visible">
+              <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text uppercase">
+                {t('projects_title_1')} <span className="gradient-text">{t('projects_title_2')}</span>
+              </h2>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 max-w-xl">
+              <p className="text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">
+                {t('projects_description')}
+              </p>
+              <button
+                type="button"
+                onClick={() => openShowreel(null)}
+                className="flex-shrink-0 inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-400/40 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer shadow-lg"
+              >
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+                <i className="fas fa-film text-xs"></i>
+                <span>{language === 'id' ? 'Showreel Remotion' : 'Remotion Showreel'}</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -190,25 +197,43 @@ const Projects: React.FC = () => {
                     className="carousel-slide flex-shrink-0 px-4"
                     style={{ width: `${100 / slidesToDisplay}%` }}
                   >
-                    <div className="card rounded-2xl overflow-hidden h-full flex flex-col justify-between">
+                    <div className="card rounded-2xl overflow-hidden h-full flex flex-col justify-between group/card">
                       <div>
-                        <div className="relative h-48 w-full overflow-hidden border-b border-gray-500 border-opacity-10">
+                        {/* Awwwards Editorial Case Header Bar (Outside image so screenshot is never occluded) */}
+                        <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-500/15 text-[10px] font-mono uppercase tracking-widest">
+                          <span className="font-bold text-gray-400">
+                            {`CASE 0${projIdx + 1} // 2026`}
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 font-bold">
+                            {proj.tag}
+                          </span>
+                        </div>
+
+                        {/* Unobstructed Project Preview Frame with Hover Remotion Trigger */}
+                        <div
+                          onClick={() => openShowreel(projIdx)}
+                          className="relative h-48 w-full overflow-hidden border-b border-gray-500/15 cursor-pointer"
+                        >
                           <Image
                             src={proj.image}
                             alt={title || "Project"}
                             fill
-                            className="w-full h-full object-cover project-img"
+                            className="w-full h-full object-cover project-img transition-transform duration-500 group-hover/card:scale-105"
                             unoptimized
                           />
+                          <div className="absolute inset-0 bg-black/45 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/80 border border-cyan-400/50 text-cyan-300 text-[11px] font-mono font-bold uppercase tracking-wider shadow-xl">
+                              <i className="fas fa-play text-[9px]" />
+                              <span>{language === 'id' ? 'Putar Remotion' : 'Play Remotion'}</span>
+                            </span>
+                          </div>
                         </div>
+
                         <div className="p-6">
-                          <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 mb-2.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 rounded-md">
-                            {proj.tag}
-                          </span>
-                          <h3 className="text-xl font-bold mb-3 text-text tracking-tight">
+                          <h3 className="text-xl font-bold mb-2.5 text-text tracking-tight group-hover/card:text-primary transition-colors">
                             {title}
                           </h3>
-                          <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
+                          <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-5">
                             {t(proj.descKey as any)}
                           </p>
                         </div>

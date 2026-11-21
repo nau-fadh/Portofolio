@@ -19,16 +19,22 @@ const Experience: React.FC = () => {
     <section id="experience" className="py-24 relative overflow-hidden bg-opacity-20" style={{ backgroundColor: 'rgba(22, 33, 62, 0.2)' }}>
       <div className="container mx-auto px-6 relative z-10">
 
-        {/* HEADER SECTION */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-gray-500 border-opacity-10 pb-8">
-          <div className="fade-in visible">
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text uppercase">
-              {t('exp_section_title_1')} <span className="gradient-text">{t('exp_section_title_2')}</span>
-            </h2>
+        {/* HEADER SECTION (AWWWARDS EDITORIAL STYLE) */}
+        <div className="mb-16 border-b border-gray-500/15 pb-8">
+          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-primary mb-3">
+            <span>{'04 // PROFESSIONAL CHRONOLOGY'}</span>
+            <span className="hidden sm:inline text-gray-400">2021 — 2026 · REMOTION STORY</span>
           </div>
-          <p className="max-w-md text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">
-            {t('exp_section_description')}
-          </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="fade-in visible">
+              <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text uppercase">
+                {t('exp_section_title_1')} <span className="gradient-text">{t('exp_section_title_2')}</span>
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">
+              {t('exp_section_description')}
+            </p>
+          </div>
         </div>
 
         {/* TAB TOGGLE NAVIGATION */}

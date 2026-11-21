@@ -155,6 +155,16 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes awwwardsMarquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+.awwwards-marquee-track {
+    width: max-content;
+    animation: awwwardsMarquee 32s linear infinite;
+}
+
 /* ==========================================================================
    4. BRUTALIST TYPOGRAPHIC HERO SECTION
    ========================================================================== */
