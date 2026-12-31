@@ -55,7 +55,7 @@ const BentoCard: React.FC<BentoCardProps> = ({
           </div>
         </div>
         {indexLabel && (
-          <span className="text-[10px] font-mono font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/25">
+          <span className="text-[10px] font-mono font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 whitespace-nowrap shrink-0">
             {indexLabel}
           </span>
         )}
@@ -67,7 +67,7 @@ const BentoCard: React.FC<BentoCardProps> = ({
 };
 
 const Skills: React.FC = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <section id="skills" className="py-20 sm:py-28 relative overflow-hidden px-5 sm:px-8 lg:px-12">
@@ -75,7 +75,7 @@ const Skills: React.FC = () => {
         {/* Lusion-style Asymmetric Statement Header */}
         <div className="mb-16 sm:mb-20 pb-8 border-b border-gray-500/15">
           <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
-            {'02 // CAPABILITIES & STACK'}
+            {language === 'id' ? '02 // KAPABILITAS & TEKNOLOGI' : '02 // CAPABILITIES & STACK'}
           </span>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] text-text leading-[1.02]">
@@ -88,14 +88,14 @@ const Skills: React.FC = () => {
           </div>
         </div>
 
-        <div className="skills-bento">
+        <div className="skills-bento items-stretch">
 
           {/* 1. Client Side */}
           <BentoCard
             indexLabel="SPEC 01"
             icon="fas fa-laptop-code"
-            tag="Client Side"
-            subTag="Frontend Development"
+            tag={language === 'id' ? 'Sisi Klien' : 'Client Side'}
+            subTag={language === 'id' ? 'Pengembangan Frontend' : 'Frontend Development'}
             className="bento-md"
           >
             <span className="bpill" style={{ '--d': '0.05s' } as React.CSSProperties}><i className="fab fa-react mr-1.5"></i> React</span>
@@ -111,8 +111,8 @@ const Skills: React.FC = () => {
           <BentoCard
             indexLabel="SPEC 02"
             icon="fas fa-cubes"
-            tag="Server Side"
-            subTag="Backend Architecture"
+            tag={language === 'id' ? 'Sisi Server' : 'Server Side'}
+            subTag={language === 'id' ? 'Arsitektur Backend' : 'Backend Architecture'}
             className="bento-md"
           >
             <span className="bpill" style={{ '--d': '0.05s' } as React.CSSProperties}><i className="fab fa-microsoft mr-1.5"></i> ASP.NET Core</span>
@@ -127,8 +127,8 @@ const Skills: React.FC = () => {
           <BentoCard
             indexLabel="SPEC 03"
             icon="fas fa-database"
-            tag="Data Storage"
-            subTag="Databases"
+            tag={language === 'id' ? 'Penyimpanan Data' : 'Data Storage'}
+            subTag={language === 'id' ? 'Basis Data' : 'Databases'}
             className="bento-md"
           >
             <span className="bpill" style={{ '--d': '0.05s' } as React.CSSProperties}><i className="fas fa-server mr-1.5"></i> SSMS</span>
@@ -142,7 +142,7 @@ const Skills: React.FC = () => {
             indexLabel="SPEC 04"
             icon="fas fa-terminal"
             tag={t('skills_programming')}
-            subTag="Syntax"
+            subTag={language === 'id' ? 'Sintaks & Bahasa' : 'Syntax'}
             className="bento-md"
           >
             <span className="bpill" style={{ '--d': '0.05s' } as React.CSSProperties}><i className="fas fa-hashtag mr-1.5"></i> C#</span>
@@ -158,7 +158,7 @@ const Skills: React.FC = () => {
             indexLabel="SPEC 05"
             icon="fas fa-tools"
             tag={t('skills_others')}
-            subTag="Environment & Workflow"
+            subTag={language === 'id' ? 'Alur Kerja & Alat' : 'Environment & Workflow'}
             className="bento-lg md:col-span-6 lg:col-span-6 w-full"
           >
             <span className="bpill" style={{ '--d': '0.05s' } as React.CSSProperties}><i className="fab fa-docker mr-1.5"></i> Docker</span>

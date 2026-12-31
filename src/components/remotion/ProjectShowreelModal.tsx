@@ -98,7 +98,7 @@ export const ProjectShowreelModal: React.FC<ProjectShowreelModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="ml-2 w-8 h-8 rounded-full bg-white/10 hover:bg-rose-500/80 text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="ml-2 w-8 h-8 rounded-full bg-white/15 hover:bg-rose-500 text-white flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close Remotion Showreel"
             >
               <i className="fas fa-times text-xs" />

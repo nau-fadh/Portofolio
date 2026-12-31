@@ -74,7 +74,7 @@ const Hero: React.FC = () => {
                 </>
               ) : (
                 <>
-                  We engineer <span className="gradient-text">scalable</span>{' '}
+                  I engineer <span className="gradient-text">scalable</span>{' '}
                   web &amp; .NET experiences.
                 </>
               )}

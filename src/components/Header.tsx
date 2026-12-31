@@ -66,7 +66,7 @@ const Header: React.FC = () => {
   return (
     <header
       id="main-header"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 pointer-events-none ${
+      className={`fixed top-0 left-0 right-0 z-[120] transition-all duration-300 pointer-events-none ${
         scrolled
           ? 'py-3 bg-[#f2f3fa]/85 backdrop-blur-md border-b border-black/5'
           : 'py-5 sm:py-6'
@@ -92,23 +92,15 @@ const Header: React.FC = () => {
 
         {/* Right: Minimal Pill Control Cluster (Lusion Signature) */}
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
-          {/* Language Switcher Pill */}
-          <div
-            className={`hidden sm:flex items-center p-1 rounded-full border backdrop-blur-md text-[11px] font-mono font-bold ${
-              isLight
-                ? 'bg-[#e6e8f4]/90 border-black/8'
-                : 'bg-white/10 border-white/15'
-            }`}
-          >
+          {/* Language Switcher Pill (Visible on Mobile & Desktop) */}
+          <div className="flex items-center p-1 rounded-full border backdrop-blur-md text-[10px] sm:text-[11px] font-mono font-bold bg-[#e6e8f4]/90 border-black/10">
             <button
               type="button"
               onClick={() => setLanguage('en')}
-              className={`px-2.5 py-1.5 rounded-full transition-all cursor-pointer ${
+              className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full transition-all cursor-pointer ${
                 language === 'en'
                   ? 'bg-[#111318] text-white shadow-sm'
-                  : isLight
-                  ? 'text-[#5b6172] hover:text-[#111318]'
-                  : 'text-gray-300 hover:text-white'
+                  : 'text-[#5b6172] hover:text-[#111318]'
               }`}
             >
               EN
@@ -116,12 +108,10 @@ const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => setLanguage('id')}
-              className={`px-2.5 py-1.5 rounded-full transition-all cursor-pointer ${
+              className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full transition-all cursor-pointer ${
                 language === 'id'
                   ? 'bg-[#111318] text-white shadow-sm'
-                  : isLight
-                  ? 'text-[#5b6172] hover:text-[#111318]'
-                  : 'text-gray-300 hover:text-white'
+                  : 'text-[#5b6172] hover:text-[#111318]'
               }`}
             >
               ID

@@ -438,34 +438,42 @@ const DinoGame: React.FC = () => {
   };
 
   return (
-    <section id="arcade-game" className="py-16 relative overflow-hidden bg-gray-950 border-t border-white border-opacity-5">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="arcade-game" className="py-20 sm:py-24 relative overflow-hidden bg-bg border-t border-black/5 px-5 sm:px-8 lg:px-12">
+      <div className="w-full max-w-[1440px] mx-auto relative z-10">
 
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-8 fade-in visible">
-          <h2 className="text-3xl md:text-4xl font-black text-text uppercase">
+        <div className="max-w-3xl mx-auto text-center mb-10">
+          <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
+            {language === 'id' ? '06 // ISTIRAHAT SEJENAK' : '06 // TAKE A BREAK'}
+          </span>
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] text-text">
             {t('arcade_title_1')} <span className="gradient-text">{t('arcade_title_2')}</span>
           </h2>
-          <p className="text-gray-400 text-xs md:text-sm mt-2">
-            {language === 'id' ? (
-              <>
-                Butuh istirahat sejenak? Tekan <kbd className="px-2 py-1 bg-gray-800 rounded text-xs border border-gray-700 text-white font-mono">SPACE</kbd> atau ketuk layar untuk melompat!
-              </>
-            ) : (
-              <>
-                Need a break? Press <kbd className="px-2 py-1 bg-gray-800 rounded text-xs border border-gray-700 text-white font-mono">SPACE</kbd> or tap the screen to jump!
-              </>
-            )}
+          <p className="text-[#5b6172] text-xs md:text-sm mt-3">
+            <span className="hidden sm:inline">
+              {language === 'id' ? (
+                <>
+                  Tekan <kbd className="px-2 py-0.5 bg-white rounded text-xs border border-black/15 text-[#111318] font-mono shadow-sm">SPACE</kbd> atau klik area game untuk melompat!
+                </>
+              ) : (
+                <>
+                  Press <kbd className="px-2 py-0.5 bg-white rounded text-xs border border-black/15 text-[#111318] font-mono shadow-sm">SPACE</kbd> or click the stage to jump!
+                </>
+              )}
+            </span>
+            <span className="sm:hidden">
+              {language === 'id' ? 'Ketuk tombol di bawah untuk mulai & melompat!' : 'Tap the button below to play & jump!'}
+            </span>
           </p>
         </div>
 
-        {/* Arcade Machine Wrapper */}
-        <div className="max-w-4xl mx-auto bg-[#16213e] rounded-2xl border border-white border-opacity-5 p-4 md:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.4)] fade-in visible">
+        {/* Arcade Machine Wrapper (Clean White Editorial Card) */}
+        <div className="max-w-5xl mx-auto bg-white rounded-[24px] border border-black/8 p-4 sm:p-6 shadow-[0_20px_50px_rgba(17,19,24,0.06)]">
           
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
             
-            {/* COLUMN 1: Dino Canvas Game (8 Cols) */}
-            <div className="md:col-span-8 flex flex-col justify-between">
+            {/* COLUMN 1: Dino Canvas Game (7 Cols) */}
+            <div className="md:col-span-7 flex flex-col justify-between">
               
               {/* Console Top Info Bar */}
               <div className="flex justify-between items-center mb-4 font-mono text-xs border-b border-white/5 pb-3">
@@ -523,49 +531,53 @@ const DinoGame: React.FC = () => {
 
                 {/* Start / Game Over Overlay Menu */}
                 {(!isPlaying && !showNameInput || gameOverState) && (
-                  <div id="game-overlay" className="absolute inset-0 bg-black bg-opacity-75 flex flex-col items-center justify-center text-center p-4 transition-opacity duration-300">
-                    <div id="overlay-icon" className="text-3xl text-cyan-400 mb-2 animate-bounce">
+                  <div id="game-overlay" className="absolute inset-0 bg-[#f2f3fa]/92 backdrop-blur-sm flex flex-col items-center justify-center text-center p-4 transition-opacity duration-300">
+                    <div id="overlay-icon" className="text-3xl text-[#1e3bff] mb-2 animate-bounce">
                       <i className="fas fa-gamepad"></i>
                     </div>
-                    <h3 id="overlay-title" className="text-sm font-black text-white uppercase tracking-wider font-mono">
-                      {gameOverState ? 'GAME OVER' : 'PRESS SPACE TO PLAY'}
+                    <h3 id="overlay-title" className="text-sm sm:text-base font-black text-[#111318] uppercase tracking-wider font-mono">
+                      {gameOverState
+                        ? 'GAME OVER'
+                        : language === 'id' ? 'TEKAN SPACE UNTUK MULAI' : 'PRESS SPACE TO PLAY'}
                     </h3>
-                    <p id="overlay-desc" className="text-[10px] text-gray-500 font-mono mt-0.5">
-                      {gameOverState ? 'Press SPACE or TAP to retry' : 'or click inside this box'}
+                    <p id="overlay-desc" className="text-[11px] text-[#5b6172] font-mono mt-1">
+                      {gameOverState
+                        ? language === 'id' ? 'Tekan SPACE atau ketuk untuk ulang' : 'Press SPACE or TAP to retry'
+                        : language === 'id' ? 'atau klik di dalam kotak ini' : 'or click inside this box'}
                     </p>
                   </div>
                 )}
               </div>
 
               {/* AVATAR & CUSTOM PHOTO SELECTOR */}
-              <div className="mt-4 p-3 bg-[#0d1117] rounded-xl border border-gray-800 font-mono text-[10px] text-gray-400">
+              <div className="mt-4 p-3.5 bg-[#f2f3fa] rounded-xl border border-black/8 font-mono text-[10px] text-[#5b6172]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="font-bold uppercase tracking-wider text-cyan-400">
-                    <i className="fas fa-user-astronaut mr-1"></i> {language === 'id' ? 'Kustomisasi Avatar Dino:' : 'Customize Dino Avatar:'}
+                  <div className="font-bold uppercase tracking-wider text-[#1e3bff]">
+                    <i className="fas fa-user-astronaut mr-1"></i> {language === 'id' ? 'Kustomisasi Avatar:' : 'Customize Avatar:'}
                   </div>
                   
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => changeAvatar('default')}
-                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'default' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' : 'bg-gray-900 text-gray-400 border-white/5 hover:text-white'}`}
+                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'default' ? 'bg-[#111318] text-white border-[#111318]' : 'bg-white text-[#5b6172] border-black/10 hover:text-[#111318]'}`}
                     >
                       🦖 Classic
                     </button>
                     <button
                       onClick={() => changeAvatar('cat')}
-                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'cat' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' : 'bg-gray-900 text-gray-400 border-white/5 hover:text-white'}`}
+                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'cat' ? 'bg-[#111318] text-white border-[#111318]' : 'bg-white text-[#5b6172] border-black/10 hover:text-[#111318]'}`}
                     >
                       🐱 Cat
                     </button>
                     <button
                       onClick={() => changeAvatar('robot')}
-                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'robot' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' : 'bg-gray-900 text-gray-400 border-white/5 hover:text-white'}`}
+                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'robot' ? 'bg-[#111318] text-white border-[#111318]' : 'bg-white text-[#5b6172] border-black/10 hover:text-[#111318]'}`}
                     >
                       🤖 Robot
                     </button>
                     <button
                       onClick={() => changeAvatar('alien')}
-                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'alien' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' : 'bg-gray-900 text-gray-400 border-white/5 hover:text-white'}`}
+                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer ${avatarType === 'alien' ? 'bg-[#111318] text-white border-[#111318]' : 'bg-white text-[#5b6172] border-black/10 hover:text-[#111318]'}`}
                     >
                       👾 Alien
                     </button>
@@ -580,21 +592,21 @@ const DinoGame: React.FC = () => {
                     />
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer flex items-center gap-1.5 ${avatarType === 'custom' ? 'bg-purple-500/20 text-purple-400 border-purple-500/40' : 'bg-gray-900 text-gray-400 border-white/5 hover:text-white'}`}
+                      className={`px-3 py-1.5 rounded-lg border font-bold transition-all cursor-pointer flex items-center gap-1.5 ${avatarType === 'custom' ? 'bg-[#1e3bff] text-white border-[#1e3bff]' : 'bg-white text-[#5b6172] border-black/10 hover:text-[#111318]'}`}
                     >
                       {customAvatarBase64 ? (
                         <div className="flex items-center gap-1.5">
                           <img
                             src={customAvatarBase64}
                             alt="Custom Preview"
-                            className="w-3.5 h-3.5 rounded-full border border-purple-400/50 object-cover"
+                            className="w-3.5 h-3.5 rounded-full border border-white/50 object-cover"
                           />
                           <span>{language === 'id' ? 'Foto Anda' : 'Your Photo'}</span>
                         </div>
                       ) : (
                         <>
                           <i className="fas fa-upload text-[9px]"></i>
-                          <span>{language === 'id' ? 'Upload Foto' : 'Upload Photo'}</span>
+                          <span>{language === 'id' ? 'Unggah Foto' : 'Upload Photo'}</span>
                         </>
                       )}
                     </button>
@@ -607,9 +619,10 @@ const DinoGame: React.FC = () => {
                 <div className="sm:hidden mt-4">
                   <button
                     onClick={handleMobileButtonClick}
-                    className="w-full py-3 bg-[#1a1a2e] border border-cyan-500/30 text-cyan-400 rounded-xl font-bold font-mono active:scale-95 transition-all text-xs"
+                    className="w-full py-3 bg-[#111318] hover:bg-[#1e3bff] text-white rounded-full font-bold font-mono active:scale-95 transition-all text-xs shadow-md"
                   >
-                    <i className="fas fa-arrow-up mr-1"></i> TAP TO PLAY <i className="fas fa-arrow-up ml-1"></i>
+                    <i className="fas fa-arrow-up mr-1.5"></i>
+                    {language === 'id' ? 'KETUK UNTUK MULAI' : 'TAP TO PLAY'}
                   </button>
                 </div>
               )}
@@ -617,40 +630,46 @@ const DinoGame: React.FC = () => {
                 <div className="sm:hidden mt-4">
                   <button
                     onClick={handleMobileButtonClick}
-                    className="w-full py-3 bg-[#1a1a2e] border border-cyan-500/30 text-cyan-400 rounded-xl font-bold font-mono active:scale-95 transition-all text-xs"
+                    className="w-full py-3 bg-[#1e3bff] text-white rounded-full font-bold font-mono active:scale-95 transition-all text-xs shadow-md"
                   >
-                    <i className="fas fa-arrow-up mr-1"></i> TAP TO JUMP <i className="fas fa-arrow-up ml-1"></i>
+                    <i className="fas fa-arrow-up mr-1.5"></i>
+                    {language === 'id' ? 'KETUK UNTUK LOMPAT' : 'TAP TO JUMP'}
                   </button>
                 </div>
               )}
 
             </div>
 
-            {/* COLUMN 2: Leaderboard Panel (4 Cols) */}
-            <div className="md:col-span-4 flex flex-col bg-[#0d1117] rounded-xl border border-gray-800 p-4 font-mono text-xs text-gray-300 min-h-[180px] md:min-h-0 justify-between mt-4 md:mt-0">
+            {/* COLUMN 2: Leaderboard Panel (5 Cols - plenty of room so names never truncate) */}
+            <div className="md:col-span-5 flex flex-col bg-[#f2f3fa] rounded-2xl border border-black/8 p-4 sm:p-5 font-mono text-xs text-[#111318] min-h-[180px] md:min-h-0 justify-between mt-4 md:mt-0">
               <div>
-                <div className="flex items-center justify-between border-b border-white/5 pb-2 mb-3">
-                  <span className="text-cyan-400 font-bold uppercase tracking-wider text-[10px] md:text-xs">
-                    <i className="fas fa-trophy mr-1 text-[10px] md:text-xs text-yellow-500"></i> TOP RACERS
+                <div className="flex items-center justify-between border-b border-black/10 pb-2.5 mb-3">
+                  <span className="text-[#1e3bff] font-bold uppercase tracking-wider text-[10px] md:text-xs">
+                    <i className="fas fa-trophy mr-1.5 text-amber-500"></i>
+                    {language === 'id' ? 'PERINGKAT TERATAS' : 'TOP RACERS'}
                   </span>
-                  <span className="text-gray-500 font-bold text-[9px] md:text-[10px]">ALL TIME</span>
+                  <span className="text-[#5b6172] font-bold text-[9px] md:text-[10px]">
+                    {language === 'id' ? 'SEPANJANG WAKTU' : 'ALL TIME'}
+                  </span>
                 </div>
                 
                 <div className="space-y-2">
                   {leaderboard.length === 0 ? (
-                    <div className="text-gray-600 text-center py-8">Loading records...</div>
+                    <div className="text-[#5b6172] text-center py-8">
+                      {language === 'id' ? 'Memuat skor...' : 'Loading records...'}
+                    </div>
                   ) : (
                     leaderboard.filter((entry) => entry && entry.name && typeof entry.score === 'number').map((entry, idx) => (
-                      <div key={idx} className="flex justify-between items-center py-1.5 border-b border-white/5 last:border-b-0 font-mono gap-2">
-                        <div className="flex items-center gap-2 max-w-[58%] min-w-0">
-                          <span className={`w-4 text-center font-black flex-shrink-0 ${idx === 0 ? 'text-yellow-400' : idx === 1 ? 'text-gray-400' : idx === 2 ? 'text-amber-600' : 'text-gray-600'}`}>
+                      <div key={idx} className="flex justify-between items-center py-1.5 border-b border-black/5 last:border-b-0 font-mono gap-3">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className={`w-4 text-center font-black shrink-0 ${idx === 0 ? 'text-amber-500' : idx === 1 ? 'text-slate-500' : idx === 2 ? 'text-orange-600' : 'text-slate-400'}`}>
                             {idx + 1}
                           </span>
-                          <span className="font-bold text-white truncate" title={entry.name}>{entry.name}</span>
+                          <span className="font-bold text-[#111318] truncate" title={entry.name}>{entry.name}</span>
                         </div>
-                        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 ml-auto">
-                          <span className="text-cyan-400 font-bold font-mono">{String(entry.score).padStart(5, '0')}</span>
-                          <span className="text-[9px] text-gray-500 whitespace-nowrap">{entry.date}</span>
+                        <div className="flex items-center gap-2.5 shrink-0 ml-auto">
+                          <span className="text-[#1e3bff] font-bold font-mono">{String(entry.score).padStart(5, '0')}</span>
+                          <span className="text-[9px] text-[#5b6172] whitespace-nowrap">{entry.date}</span>
                         </div>
                       </div>
                     ))
@@ -658,8 +677,8 @@ const DinoGame: React.FC = () => {
                 </div>
               </div>
 
-              <div className="text-[9px] text-gray-600 text-center pt-2 mt-2 border-t border-white/5 font-mono uppercase">
-                Offline Arcade Station v2.1
+              <div className="text-[9px] text-[#5b6172] text-center pt-2.5 mt-2 border-t border-black/8 font-mono uppercase">
+                {language === 'id' ? 'Stasiun Arkade Offline v2.1' : 'Offline Arcade Station v2.1'}
               </div>
             </div>
 

@@ -1222,127 +1222,23 @@ kbd {
   box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.05) !important;
 }
 
-/* Light theme - Hardcoded dark color overrides for component inline classes */
-.light .bg-gray-950 {
-  background-color: #f3f4f6 !important;
-}
-
-.light .bg-gray-900 {
-  background-color: #e5e7eb !important;
-}
-
-.light .bg-gray-800 {
-  background-color: #d1d5db !important;
-}
-
-.light .bg-\[\#0d1117\] {
-  background-color: #ffffff !important;
-}
-
-.light .bg-\[\#0d1117\]\/95 {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-}
-
-.light .bg-\[\#0d1117\]\/80 {
-  background-color: rgba(255, 255, 255, 0.8) !important;
-}
-
-.light .bg-\[\#090d13\] {
-  background-color: #f3f4f6 !important;
-}
-
-.light .bg-\[\#16213e\] {
-  background-color: #f3f4f6 !important;
-}
-
-.light .bg-\[\#16213e\]\/70 {
-  background-color: rgba(243, 244, 246, 0.7) !important;
-}
-
-.light .text-gray-400 {
-  color: #6b7280 !important;
-}
-
-.light .text-gray-300 {
-  color: #4b5563 !important;
-}
-
-.light .text-gray-600 {
-  color: #6b7280 !important;
-}
-
-.light .text-white {
-  color: #1f2937 !important;
-}
-
-.light .text-cyan-400 {
-  color: #0077b6 !important;
-}
-
-.light .border-gray-800 {
-  border-color: rgba(0, 0, 0, 0.08) !important;
-}
-
-.light .border-gray-700 {
-  border-color: rgba(0, 0, 0, 0.12) !important;
-}
-
-.light .border-cyan-500\/30 {
-  border-color: rgba(0, 119, 182, 0.3) !important;
-}
-
-.light .border-white\/5 {
-  border-color: rgba(0, 0, 0, 0.06) !important;
-}
-
-.light .border-white\/10 {
-  border-color: rgba(0, 0, 0, 0.08) !important;
-}
-
-.light .nav-dock-link {
-  color: #4b5563;
-}
-
-.light .nav-dock-link:hover {
-  color: var(--primary);
-  background-color: rgba(0, 119, 182, 0.06);
-}
-
-.light .language-toggle {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-.light .language-toggle button {
-  color: #6b7280;
-}
-
-.light .language-toggle button.active {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #ffffff;
-}
-
-.light .language-toggle button:hover:not(.active) {
-  color: #1f2937;
-}
-
+/* Clean single-theme light helpers — do NOT override Tailwind utility classes like .text-white or .bg-gray-900 globally */
 .light #main-header > div {
-  background-color: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .light #contact input,
 .light #contact textarea {
-  background-color: #ffffff !important;
-  color: #1f2937 !important;
-  border-color: #d1d5db !important;
+  background-color: #f2f3fa;
+  color: #111318;
 }
 
 .light #contact input::placeholder,
 .light #contact textarea::placeholder {
-  color: #6b7280 !important;
-  opacity: 1 !important;
+  color: #7c8396;
+  opacity: 1;
 }
 
 .light .bento-icon {

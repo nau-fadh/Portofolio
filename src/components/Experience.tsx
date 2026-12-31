@@ -22,7 +22,9 @@ const Experience: React.FC = () => {
         {/* LUSION-STYLE EDITORIAL HEADER */}
         <div className="mb-16 pb-8 border-b border-gray-500/15">
           <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
-            {'04 // PROFESSIONAL CHRONOLOGY · 2021 — 2026'}
+            {language === 'id'
+              ? '04 // KRONOLOGI PROFESIONAL · 2021 — 2026'
+              : '04 // PROFESSIONAL CHRONOLOGY · 2021 — 2026'}
           </span>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] text-text leading-[1.02]">
@@ -35,37 +37,37 @@ const Experience: React.FC = () => {
           </div>
         </div>
 
-        {/* TAB TOGGLE NAVIGATION */}
-        <div className="flex justify-center mb-16 fade-in visible w-full px-4">
-          <div className="tab-toggle-group p-1 bg-gray-900 bg-opacity-50 rounded-2xl border border-gray-800 flex w-full max-w-md sm:max-w-xl">
+        {/* RESPONSIVE TAB TOGGLE NAVIGATION (No clipping on 390px mobile) */}
+        <div className="flex justify-center mb-14 w-full">
+          <div className="tab-toggle-group p-1.5 rounded-2xl flex flex-col sm:flex-row gap-1.5 w-full max-w-2xl">
             <button
               onClick={() => setActiveTab('work')}
-              className={`tab-toggle-btn flex-1 justify-center cursor-pointer transition-all duration-300 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 ${
-                activeTab === 'work' ? 'tab-active' : 'opacity-60 hover:opacity-100'
+              className={`tab-toggle-btn flex-1 justify-center cursor-pointer transition-all duration-300 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap ${
+                activeTab === 'work' ? 'tab-active bg-[#111318] text-white shadow-md' : 'opacity-70 hover:opacity-100'
               }`}
               aria-label="View Work Experience"
             >
-              <i className="fas fa-briefcase text-[10px] sm:text-xs"></i>
+              <i className="fas fa-briefcase text-[11px]"></i>
               <span>{t('tab_work')}</span>
             </button>
             <button
               onClick={() => setActiveTab('edu')}
-              className={`tab-toggle-btn flex-1 justify-center cursor-pointer transition-all duration-300 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 ${
-                activeTab === 'edu' ? 'tab-active' : 'opacity-60 hover:opacity-100'
+              className={`tab-toggle-btn flex-1 justify-center cursor-pointer transition-all duration-300 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap ${
+                activeTab === 'edu' ? 'tab-active bg-[#111318] text-white shadow-md' : 'opacity-70 hover:opacity-100'
               }`}
               aria-label="View Education and Organizations"
             >
-              <i className="fas fa-graduation-cap text-[10px] sm:text-xs"></i>
+              <i className="fas fa-graduation-cap text-[11px]"></i>
               <span>{t('tab_edu')}</span>
             </button>
             <button
               onClick={() => setActiveTab('reel')}
-              className={`tab-toggle-btn flex-1 justify-center cursor-pointer transition-all duration-300 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 ${
-                activeTab === 'reel' ? 'tab-active' : 'opacity-60 hover:opacity-100'
+              className={`tab-toggle-btn flex-1 justify-center cursor-pointer transition-all duration-300 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap ${
+                activeTab === 'reel' ? 'tab-active bg-[#1e3bff] text-white shadow-md' : 'opacity-70 hover:opacity-100'
               }`}
               aria-label="Watch Remotion Career Reel"
             >
-              <i className="fas fa-film text-[10px] sm:text-xs"></i>
+              <i className="fas fa-film text-[11px]"></i>
               <span>{language === 'id' ? 'Video Karir' : 'Career Reel'}</span>
             </button>
           </div>
@@ -85,18 +87,18 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Software Consultant
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         .NET Developer
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('expNew_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-4 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-4 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-building text-xs"></i> {t('expNew_company')} <span className="text-xs opacity-50 font-normal">| {t('expNew_type')}</span>
                   </h4>
-                  <ul className="space-y-2.5 text-gray-400 text-sm">
+                  <ul className="space-y-2.5 text-[#4b5563] text-sm">
                     <li className="flex items-start gap-2.5">
                       <i className="fas fa-code-branch text-xs text-blue-400 mt-1 flex-shrink-0"></i>
                       <span>{t('expNew_task1')}</span>
@@ -126,18 +128,18 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Enterprise App Support
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         Application Development Support
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('exp0_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-4 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-4 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-building text-xs"></i> PT GS Battery Indonesia <span className="text-xs opacity-50 font-normal">| Contract Based</span>
                   </h4>
-                  <ul className="space-y-2.5 text-gray-400 text-sm">
+                  <ul className="space-y-2.5 text-[#4b5563] text-sm">
                     <li className="flex items-start gap-2.5">
                       <i className="fas fa-code-branch text-xs text-blue-400 mt-1 flex-shrink-0"></i>
                       <span>{t('exp0_task1')}</span>
@@ -167,18 +169,18 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Fullstack Migration Specialist
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         .NET Developer
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('exp1_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-4 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-4 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-building text-xs"></i> PT GS Battery Indonesia <span className="text-xs opacity-50 font-normal">| Internship Fullstack Developer</span>
                   </h4>
-                  <ul className="space-y-2.5 text-gray-400 text-sm">
+                  <ul className="space-y-2.5 text-[#4b5563] text-sm">
                     <li className="flex items-start gap-2.5">
                       <i className="fas fa-code-branch text-xs text-purple-400 mt-1 flex-shrink-0"></i>
                       <span>{t('exp1_task1')}</span>
@@ -208,21 +210,21 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Legacy Application Migration
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         {t('exp2_title')}
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('exp2_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-4 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-4 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-building text-xs"></i> Astra Honda Motor <span className="text-xs opacity-50 font-normal">| Project Based</span>
                   </h4>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                  <p className="text-[#4b5563] text-sm leading-relaxed mb-4">
                     {t('exp2_role')}
                   </p>
-                  <ul className="space-y-2.5 text-gray-400 text-sm">
+                  <ul className="space-y-2.5 text-[#4b5563] text-sm">
                     <li className="flex items-start gap-2.5">
                       <i className="fas fa-code-branch text-xs text-emerald-400 mt-1 flex-shrink-0"></i>
                       <span>{t('exp2_task1')}</span>
@@ -240,21 +242,21 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Infrastructure & Network Mapping
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         {t('exp3_title')}
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('exp3_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-4 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-4 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-building text-xs"></i> PT Telkom Akses Indonesia <span className="text-xs opacity-50 font-normal">| Infrastructure Division</span>
                   </h4>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                  <p className="text-[#4b5563] text-sm leading-relaxed mb-4">
                     {t('exp3_role')}
                   </p>
-                  <ul className="space-y-2.5 text-gray-400 text-sm">
+                  <ul className="space-y-2.5 text-[#4b5563] text-sm">
                     <li className="flex items-start gap-2.5">
                       <i className="fas fa-code-branch text-xs text-amber-400 mt-1 flex-shrink-0"></i>
                       <span>{t('exp3_task1')}</span>
@@ -289,18 +291,18 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Higher Education
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         {t('edu1_title')}
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('edu1_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-2 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-2 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-university text-xs"></i> Astratech – Bekasi, West Java
                   </h4>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-5">
+                  <p className="text-[#4b5563] text-sm leading-relaxed mb-5">
                     {t('edu1_desc')}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-500 border-opacity-10">
@@ -320,18 +322,18 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Media & Publication
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         {t('org1_title')}
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('org1_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-4 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-4 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-users text-xs"></i> {t('org1_role')}
                   </h4>
-                  <ul className="space-y-2.5 text-gray-400 text-sm">
+                  <ul className="space-y-2.5 text-[#4b5563] text-sm">
                     <li className="flex items-start gap-2.5">
                       <i className="fas fa-arrow-right text-[10px] text-pink-400 mt-1.5 flex-shrink-0"></i>
                       <span>{t('org1_task1')}</span>
@@ -357,18 +359,18 @@ const Experience: React.FC = () => {
                       <span className="text-xs font-bold uppercase inline-block mb-1">
                         Community Service
                       </span>
-                      <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         {t('org2_title')}
                       </h3>
                     </div>
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-md border border-gray-700 h-max w-max">
+                    <span className="text-xs font-bold text-[#5b6172] uppercase tracking-widest bg-[#f2f3fa] px-3 py-1 rounded-full border border-black/8 h-max w-max">
                       {t('org2_period')}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold text-blue-400 mb-4 flex items-center gap-2">
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-4 flex items-center gap-2 flex-wrap">
                     <i className="fas fa-users text-xs"></i> {t('org2_role')}
                   </h4>
-                  <ul className="space-y-2.5 text-gray-400 text-sm">
+                  <ul className="space-y-2.5 text-[#4b5563] text-sm">
                     <li className="flex items-start gap-2.5">
                       <i className="fas fa-arrow-right text-[10px] text-green-400 mt-1.5 flex-shrink-0"></i>
                       <span>{t('org2_task1')}</span>

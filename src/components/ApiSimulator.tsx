@@ -89,15 +89,18 @@ const ApiSimulator: React.FC = () => {
   }, []);
 
   return (
-    <section id="terminal-simulation" className="py-20 relative overflow-hidden bg-gray-950">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="terminal-simulation" className="py-20 sm:py-24 relative overflow-hidden bg-bg px-5 sm:px-8 lg:px-12">
+      <div className="w-full max-w-[1440px] mx-auto relative z-10">
 
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 fade-in visible">
-          <h2 className="text-3xl md:text-4xl font-black text-text uppercase">
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
+            {language === 'id' ? '05 // SIMULASI WEB API' : '05 // WEB API SIMULATION'}
+          </span>
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] text-text">
             {t('sim_title_1')} <span className="gradient-text">{t('sim_title_2')}</span>
           </h2>
-          <p className="text-gray-400 text-xs md:text-sm mt-3">
+          <p className="text-[#5b6172] text-xs md:text-sm mt-3">
             {t('sim_description')}
           </p>
         </div>
@@ -106,8 +109,8 @@ const ApiSimulator: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto items-stretch">
 
           {/* LEFT: Endpoint Controller */}
-          <div className="lg:col-span-4 flex flex-col gap-3 justify-center fade-in visible">
-            <span className="text-xs font-bold tracking-wider text-gray-500 uppercase px-1 mb-1">
+          <div className="lg:col-span-4 flex flex-col gap-3 justify-center">
+            <span className="text-[11px] font-mono font-bold tracking-[0.16em] text-[#5b6172] uppercase px-1 mb-1">
               {language === 'id' ? 'Pilih Endpoint:' : 'Select Endpoint:'}
             </span>
 
@@ -145,18 +148,18 @@ const ApiSimulator: React.FC = () => {
           </div>
 
           {/* RIGHT: Code IDE / Terminal Window */}
-          <div className="lg:col-span-8 flex flex-col fade-in visible">
-            <div className="w-full bg-[#0d1117] rounded-2xl border border-gray-800 shadow-2xl flex flex-col h-[380px] overflow-hidden">
+          <div className="lg:col-span-8 flex flex-col">
+            <div className="w-full bg-[#0d1117] rounded-2xl border border-black/10 shadow-[0_24px_60px_rgba(17,19,24,0.16)] flex flex-col h-[380px] overflow-hidden">
               
               {/* Terminal Top Bar */}
-              <div className="bg-[#161b22] px-4 py-3 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
-                <div className="flex items-center space-x-2">
-                  <span className="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
-                  <span className="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
-                  <span className="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
-                  <span className="text-xs text-gray-500 font-mono ml-2">dotnet-run-portfolio.service</span>
+              <div className="bg-[#161b22] px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 flex-shrink-0">
+                <div className="flex items-center space-x-2 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500 shrink-0"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                  <span className="text-[11px] text-gray-400 font-mono ml-2 truncate">dotnet-run-portfolio.service</span>
                 </div>
-                <span className={`text-[10px] px-2 py-0.5 rounded border font-mono uppercase tracking-widest ${loading ? 'animate-pulse' : ''} ${statusClass}`}>
+                <span className={`text-[10px] px-2 py-0.5 rounded border font-mono uppercase tracking-wider whitespace-nowrap shrink-0 ${loading ? 'animate-pulse' : ''} ${statusClass}`}>
                   {status}
                 </span>
               </div>

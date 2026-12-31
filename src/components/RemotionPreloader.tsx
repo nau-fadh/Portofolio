@@ -134,7 +134,7 @@ export const RemotionPreloader: React.FC = () => {
       <button
         type="button"
         onClick={finishPreloader}
-        className="fixed bottom-6 right-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer bg-white/10 hover:bg-[#1e3bff] text-white border border-white/15 backdrop-blur-md"
+        className="fixed bottom-6 right-6 z-20 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer bg-white/20 hover:bg-[#1e3bff] text-white border border-white/30 backdrop-blur-md shadow-lg"
       >
         <span>{currentLang === 'id' ? 'Lewati' : 'Skip'}</span>
         <i className="fas fa-arrow-right text-[10px]" />

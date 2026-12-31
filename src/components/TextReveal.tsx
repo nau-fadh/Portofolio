@@ -1,84 +1,47 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+
+const WORDS = ['SOLUTIONS.', 'ENTERPRISE.', 'INNOVATION.', 'SYSTEMS.', 'SCALABILITY.'];
 
 const TextReveal: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [progress, setProgress] = useState<number>(0);
-  const words = ["SOLUTIONS.", "ENTERPRISE.", "INNOVATION.", "SYSTEM.", "SCALABILITY."];
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const container = containerRef.current;
-      if (!container) return;
-
-      const containerTop = container.offsetTop;
-      const containerHeight = container.offsetHeight;
-      const windowHeight = window.innerHeight;
-      const scrollTop = window.scrollY;
-
-      const scrollPercent = (scrollTop - containerTop) / (containerHeight - windowHeight);
-      const clampedProgress = Math.max(0, Math.min(1, scrollPercent));
-      setProgress(clampedProgress);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    // Run once initially
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % WORDS.length);
+    }, 2200);
+    return () => clearInterval(timer);
   }, []);
 
-  const totalWords = words.length;
-  // Map progress (0 to 1) to active word index
-  const activeIndex = Math.floor(progress * totalWords);
-
   return (
-    <section ref={containerRef} className="scroll-reveal-container">
-      <div className="scroll-reveal-sticky shadow-inner">
-        <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 h-full">
-          
-          {/* Left Side: Static Bold Text */}
-          <div className="w-full md:w-1/2 text-center md:text-right">
-            <h2 className="text-6xl md:text-8xl font-black text-gray-700 dark:text-gray-500 tracking-tighter select-none uppercase">
-              I CODE
-            </h2>
-          </div>
+    <section
+      aria-label="Engineering Statement"
+      className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#eaedf8] border-y border-black/5 overflow-hidden"
+    >
+      <div className="w-full max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-center gap-3 md:gap-8">
+        <div className="md:w-1/2 text-center md:text-right">
+          <h2 className="text-5xl sm:text-6xl md:text-8xl font-black text-[#111318] tracking-[-0.04em] select-none uppercase leading-none">
+            I CODE
+          </h2>
+        </div>
 
-          {/* Right Side: Animated Dynamic Text Stack */}
-          <div className="w-full md:w-1/2 text-center md:text-left relative h-20 md:h-32 flex items-center justify-center md:justify-start overflow-hidden">
-            <div className="reveal-text-stack w-full">
-              {words.map((word, index) => {
-                let statusClass = 'word-upcoming';
-                if (index === activeIndex && progress > 0 && progress < 1) {
-                  statusClass = 'word-active';
-                } else if (index < activeIndex) {
-                  statusClass = 'word-exit';
-                }
-
-                // Custom styling based on index (primary color vs secondary vs gradient)
-                const isGradient = index === 4;
-                const isPrimary = index === 0 || index === 2;
-
-                return (
-                  <span
-                    key={index}
-                    className={`reveal-word font-black text-5xl md:text-7xl tracking-tight block uppercase ${
-                      isGradient ? 'gradient-text' : ''
-                    } ${statusClass}`}
-                    style={
-                      !isGradient
-                        ? { color: isPrimary ? 'var(--primary)' : 'var(--secondary)' }
-                        : undefined
-                    }
-                  >
-                    {word}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-
+        <div className="md:w-1/2 text-center md:text-left relative h-16 sm:h-20 md:h-24 flex items-center justify-center md:justify-start overflow-hidden w-full">
+          {WORDS.map((word, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <span
+                key={word}
+                className={`absolute font-black text-4xl sm:text-5xl md:text-7xl tracking-[-0.03em] uppercase gradient-text leading-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isActive
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-8 pointer-events-none'
+                }`}
+              >
+                {word}
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>

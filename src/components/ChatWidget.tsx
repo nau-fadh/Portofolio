@@ -94,30 +94,30 @@ const ChatWidget: React.FC = () => {
 
   return (
     <>
-      {/* 1. FLOATING CHAT BUBBLE BUTTON (Terletak di Pojok Kiri Bawah, Selaras dengan Back to Top) */}
+      {/* 1. FLOATING CHAT BUBBLE BUTTON */}
       <button
         onClick={toggleChat}
-        className={`fixed bottom-[6rem] left-[2rem] w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white flex items-center justify-center cursor-pointer shadow-lg hover:shadow-cyan-500/20 hover:scale-110 active:scale-95 transition-all duration-300 z-[999] border border-white border-opacity-10 ai-chat-trigger`}
+        className="fixed bottom-5 left-5 sm:bottom-6 sm:left-6 w-12 h-12 rounded-full bg-[#111318] hover:bg-[#1e3bff] text-white flex items-center justify-center cursor-pointer shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 z-[60] border border-white/15 ai-chat-trigger"
         title="AI Assistant"
         aria-label="Toggle AI Assistant Chat"
       >
         {isOpen ? (
-          <i className="fas fa-times text-base animate-pulse"></i>
+          <i className="fas fa-times text-base"></i>
         ) : (
           <div className="relative">
             <i className="fas fa-robot text-base"></i>
             {/* Status dot indicator */}
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 border border-[#16213e] rounded-full animate-pulse status-dot"></span>
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full status-dot"></span>
           </div>
         )}
       </button>
 
       {/* 2. CHAT WINDOW CARD */}
       <div
-        className={`fixed left-[2rem] bottom-[10rem] w-[320px] sm:w-[360px] h-[450px] bg-[#0d1117]/95 border border-white border-opacity-10 rounded-2xl flex flex-col shadow-2xl backdrop-blur-md transition-all duration-300 z-[999] overflow-hidden origin-bottom-left ai-chat-window ${
+        className={`fixed left-4 right-4 sm:right-auto sm:left-6 bottom-20 sm:bottom-22 w-auto sm:w-[360px] h-[440px] max-h-[70vh] bg-white border border-black/10 rounded-2xl flex flex-col shadow-2xl backdrop-blur-md transition-all duration-300 z-[60] overflow-hidden origin-bottom-left ai-chat-window ${
           isOpen
             ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
-            : 'opacity-0 translate-y-8 scale-75 pointer-events-none'
+            : 'opacity-0 translate-y-8 scale-95 pointer-events-none'
         }`}
       >
         {/* Header Widget */}
@@ -135,7 +135,7 @@ const ChatWidget: React.FC = () => {
           </div>
           <button
             onClick={toggleChat}
-            className="text-gray-500 hover:text-white transition-colors cursor-pointer text-sm p-1"
+            className="text-[#5b6172] hover:text-[#111318] transition-colors cursor-pointer text-sm p-1"
             aria-label="Close Chat"
           >
             <i className="fas fa-times"></i>
@@ -210,7 +210,7 @@ const ChatWidget: React.FC = () => {
           <button
             type="submit"
             disabled={loading || !inputValue.trim()}
-            className="w-10 h-10 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-gray-950 flex items-center justify-center cursor-pointer transition-all disabled:opacity-40"
+            className="w-10 h-10 rounded-xl bg-[#111318] hover:bg-[#1e3bff] text-white flex items-center justify-center cursor-pointer transition-all disabled:opacity-40"
             aria-label="Send Message"
           >
             <i className="fas fa-paper-plane text-xs"></i>

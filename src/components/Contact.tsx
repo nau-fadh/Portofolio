@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 const Contact: React.FC = () => {
   const { language, t } = useLanguage();
-  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -13,14 +12,6 @@ const Contact: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 300);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -262,44 +253,32 @@ const Contact: React.FC = () => {
         </div>
       </section>
 
-      {/* CLEAN EDITORIAL FOOTER */}
-      <footer className="py-10 px-5 sm:px-8 lg:px-12 border-t border-gray-500/15 bg-bg">
+      {/* CLEAN EDITORIAL FOOTER (Single Scroll-to-Top button — no duplicate!) */}
+      <footer className="py-10 px-5 sm:px-8 lg:px-12 border-t border-black/8 bg-bg pb-24 sm:pb-10">
         <div className="w-full max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-xs font-mono opacity-65">
-            <span className="font-black tracking-[0.2em] uppercase opacity-100 text-text">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-xs font-mono text-[#5b6172]">
+            <span className="font-black tracking-[0.2em] uppercase text-[#111318]">
               NAUFAL
             </span>
-            <span>{t('footer_copyright')} All Rights Reserved.</span>
+            <span>
+              {t('footer_copyright')}{' '}
+              {language === 'id' ? 'Hak Cipta Dilindungi.' : 'All Rights Reserved.'}
+            </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-mono opacity-65">
+          <div className="flex items-center gap-4 text-xs font-mono text-[#5b6172]">
             <span>Jakarta / Bekasi, ID</span>
             <button
               type="button"
               onClick={scrollToTop}
               className="w-10 h-10 rounded-full bg-[#111318] hover:bg-[#1e3bff] text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
-              title="Back to Top"
+              title={language === 'id' ? 'Kembali ke Atas' : 'Back to Top'}
               aria-label="Back to Top"
             >
               <i className="fas fa-arrow-up text-xs" />
             </button>
           </div>
         </div>
-
-        {/* Floating Back to Top */}
-        <button
-          id="back-to-top"
-          onClick={scrollToTop}
-          className={`${
-            showBackToTop
-              ? 'visible opacity-100 translate-y-0 scale-100 pointer-events-auto'
-              : 'pointer-events-none opacity-0 translate-y-4 scale-75'
-          }`}
-          title="Back to Top"
-          aria-label="Back to Top"
-        >
-          <i className="fas fa-chevron-up" />
-        </button>
       </footer>
     </>
   );
