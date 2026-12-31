@@ -22,13 +22,19 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Mengatur jarak lompatan scroll agar presisi di bawah batas navbar baru */
+/* Mengatur jarak lompatan scroll agar presisi di bawah batas top header */
 section[id] {
-    scroll-margin-top: 20px; /* Karena navbar dipindah ke bawah, posisi atas bisa mepet sempurna 20px */
+    scroll-margin-top: 96px;
 }
 
 #home {
-    padding-top: 0px !important;
+    padding-top: 7.5rem;
+}
+
+@media (min-width: 640px) {
+    #home {
+        padding-top: 8.5rem;
+    }
 }
 
 body {
@@ -1320,15 +1326,10 @@ kbd {
   color: #1f2937;
 }
 
-.light #main-header {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
 .light #main-header > div {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 .light #contact input,

@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
-import IDCard from './IDCard';
 import ThreeHeroScene from './ThreeHeroScene';
 
 const Hero: React.FC = () => {
@@ -60,7 +59,7 @@ const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col justify-between relative pt-24 sm:pt-28 pb-10 px-4 sm:px-8 lg:px-12"
+      className="min-h-screen flex flex-col justify-between relative pt-28 sm:pt-32 lg:pt-36 pb-10 px-4 sm:px-8 lg:px-12"
     >
       <div className="w-full max-w-[1440px] mx-auto flex flex-col gap-6 sm:gap-8">
         {/* TOP EDITORIAL HEADLINE (Above the framed 3D stage, Lusion signature) */}
@@ -128,19 +127,26 @@ const Hero: React.FC = () => {
           {/* Three.js Sculptural Floating Shapes */}
           <ThreeHeroScene />
 
-          {/* Oversized Low-Contrast Display Wordmark behind ID Card */}
+          {/* Oversized Low-Contrast Display Wordmark behind 3D Sculptures */}
           <div
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
           >
-            <span className="text-[clamp(4.5rem,14vw,11.5rem)] font-black tracking-[-0.05em] uppercase text-white/[0.045] whitespace-nowrap">
+            <span className="text-[clamp(4.5rem,14vw,11.5rem)] font-black tracking-[-0.05em] uppercase text-white/[0.06] whitespace-nowrap">
               {language === 'id' ? 'PORTOFOLIO' : 'PORTFOLIO'}
             </span>
           </div>
 
-          {/* Center Interactive Physics ID Card */}
-          <div className="relative z-10 flex items-center justify-center w-full h-full">
-            <IDCard />
+          {/* Center Minimal Typography Anchor (Photo removed so 3D scene shines) */}
+          <div className="relative z-10 flex flex-col items-center justify-center text-center pointer-events-none select-none px-4">
+            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-white/55 mb-2">
+              {language === 'id'
+                ? 'SPESIALIS FULLSTACK & .NET'
+                : 'FULLSTACK & .NET SPECIALIST'}
+            </span>
+            <span className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+              Naufal Fadhlurrohman
+            </span>
           </div>
 
           {/* Subtle Bottom Inside Stage Metadata */}

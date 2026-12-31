@@ -69,7 +69,11 @@ const Header: React.FC = () => {
     <header
       id="main-header"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 pointer-events-none ${
-        scrolled ? 'py-3.5' : 'py-5 sm:py-6'
+        scrolled
+          ? isLight
+            ? 'py-3 bg-[#f2f3fa]/80 backdrop-blur-md border-b border-black/5'
+            : 'py-3 bg-[#0b0d14]/75 backdrop-blur-md border-b border-white/10'
+          : 'py-5 sm:py-6'
       }`}
     >
       <div className="w-full px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
