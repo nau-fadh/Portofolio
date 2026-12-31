@@ -2,11 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
 
 const Header: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -63,16 +61,14 @@ const Header: React.FC = () => {
     { href: '#contact', label: t('nav_contact'), index: '05' },
   ];
 
-  const isLight = theme === 'light';
+  const isLight = true;
 
   return (
     <header
       id="main-header"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 pointer-events-none ${
         scrolled
-          ? isLight
-            ? 'py-3 bg-[#f2f3fa]/80 backdrop-blur-md border-b border-black/5'
-            : 'py-3 bg-[#0b0d14]/75 backdrop-blur-md border-b border-white/10'
+          ? 'py-3 bg-[#f2f3fa]/85 backdrop-blur-md border-b border-black/5'
           : 'py-5 sm:py-6'
       }`}
     >
@@ -96,35 +92,6 @@ const Header: React.FC = () => {
 
         {/* Right: Minimal Pill Control Cluster (Lusion Signature) */}
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
-          {/* Theme Switcher Circular Pill */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all cursor-pointer border text-xs ${
-              isLight
-                ? 'bg-[#e6e8f4]/90 hover:bg-white text-[#111318] border-black/8 shadow-sm'
-                : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
-            } backdrop-blur-md`}
-            title={
-              theme === 'light'
-                ? 'Switch to Dark Mode'
-                : theme === 'dark'
-                ? 'Switch to Ocean Mode'
-                : 'Switch to White Editorial Mode'
-            }
-            aria-label="Toggle Theme"
-          >
-            <i
-              className={`fas ${
-                theme === 'light'
-                  ? 'fa-moon text-[#1e3bff]'
-                  : theme === 'dark'
-                  ? 'fa-water text-cyan-400'
-                  : 'fa-sun text-amber-300'
-              }`}
-            />
-          </button>
-
           {/* Language Switcher Pill */}
           <div
             className={`hidden sm:flex items-center p-1 rounded-full border backdrop-blur-md text-[11px] font-mono font-bold ${

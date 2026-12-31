@@ -1,8 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 
-export type Theme = 'dark' | 'light' | 'ocean';
+export type Theme = 'light';
 
 interface ThemeContextProps {
   theme: Theme;
@@ -12,56 +12,30 @@ interface ThemeContextProps {
 
 const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
 
-const THEME_ORDER: Theme[] = ['dark', 'light', 'ocean'];
-
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>('light');
-  const [mounted, setMounted] = useState(false);
+  const theme: Theme = 'light';
 
   useEffect(() => {
-    // On client mount, sync state with html class (default to Lusion white 'light' theme)
-    const saved = localStorage.getItem('theme') as Theme | null;
-    if (saved && THEME_ORDER.includes(saved)) {
-      applyThemeClass(saved);
-      setThemeState(saved);
-    } else {
-      const isDark = document.documentElement.classList.contains('dark-mode');
-      const isOcean = document.documentElement.classList.contains('ocean');
-      const initial: Theme = isOcean ? 'ocean' : isDark ? 'dark' : 'light';
-      applyThemeClass(initial);
-      setThemeState(initial);
-    }
-    setMounted(true);
+    const root = document.documentElement;
+    root.classList.remove('ocean', 'dark-mode');
+    root.classList.add('light');
+    try {
+      localStorage.setItem('theme', 'light');
+    } catch {}
   }, []);
 
-  const applyThemeClass = (newTheme: Theme) => {
-    document.documentElement.classList.remove('light', 'ocean', 'dark-mode');
-    if (newTheme === 'light') {
-      document.documentElement.classList.add('light');
-    } else if (newTheme === 'ocean') {
-      document.documentElement.classList.add('ocean');
-    } else {
-      document.documentElement.classList.add('dark-mode');
-    }
-  };
-
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('theme', newTheme);
-      applyThemeClass(newTheme);
-    }
+  const setTheme = () => {
+    document.documentElement.classList.remove('ocean', 'dark-mode');
+    document.documentElement.classList.add('light');
   };
 
   const toggleTheme = () => {
-    const currentIndex = THEME_ORDER.indexOf(theme);
-    const nextIndex = (currentIndex + 1) % THEME_ORDER.length;
-    setTheme(THEME_ORDER[nextIndex]);
+    setTheme();
   };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
-      {mounted ? children : <div style={{ visibility: 'hidden' }}>{children}</div>}
+      {children}
     </ThemeContext.Provider>
   );
 };

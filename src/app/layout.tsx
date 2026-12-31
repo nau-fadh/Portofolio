@@ -33,16 +33,10 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var savedTheme = localStorage.getItem('theme');
                   var root = document.documentElement;
-                  root.classList.remove('light', 'ocean', 'dark-mode');
-                  if (savedTheme === 'dark') {
-                    root.classList.add('dark-mode');
-                  } else if (savedTheme === 'ocean') {
-                    root.classList.add('ocean');
-                  } else {
-                    root.classList.add('light');
-                  }
+                  root.classList.remove('ocean', 'dark-mode');
+                  root.classList.add('light');
+                  localStorage.setItem('theme', 'light');
                 } catch (e) {}
               })();
             `
