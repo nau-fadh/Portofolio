@@ -101,12 +101,12 @@ const CHAPTERS: CareerChapter[] = [
       en: [
         'Legacy module modernization to modern .NET',
         'Cross-functional architecture with Business Analysts',
-        'High-performance enterprise API engineering',
+        'S1 Information Systems @ Universitas Nusa Mandiri',
       ],
       id: [
         'Modernisasi modul lama ke framework .NET terbaru',
         'Perancangan arsitektur bersama Business Analyst',
-        'Rekayasa layanan API enterprise berkinerja tinggi',
+        'S1 Sistem Informasi @ Universitas Nusa Mandiri',
       ],
     },
     colorKey: 'primary',

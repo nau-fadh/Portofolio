@@ -282,14 +282,41 @@ const Experience: React.FC = () => {
           <div id="panel-edu" className="tab-panel max-w-4xl mx-auto">
             <div className="relative pl-6 md:pl-8 timeline">
 
+              {/* Education 0: Universitas Nusa Mandiri (Ongoing S1) */}
+              <div className="relative mb-14 fade-in visible">
+                <div className="timeline-item"></div>
+                <div className="card rounded-2xl p-6 md:p-8 ml-6 md:ml-8 transition-all border border-[#1e3bff]/20">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#1e3bff] mb-1">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        {t('edu0_badge')}
+                      </span>
+                      <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
+                        {t('edu0_title')}
+                      </h3>
+                    </div>
+                    <span className="text-xs font-bold text-[#1e3bff] uppercase tracking-widest bg-[#1e3bff]/10 px-3 py-1 rounded-full border border-[#1e3bff]/20 h-max w-max">
+                      {t('edu0_period')}
+                    </span>
+                  </div>
+                  <h4 className="text-base font-bold text-[#1e3bff] mb-2 flex items-center gap-2 flex-wrap">
+                    <i className="fas fa-university text-xs"></i> {t('edu0_campus')}
+                  </h4>
+                  <p className="text-[#4b5563] text-sm leading-relaxed">
+                    {t('edu0_desc')}
+                  </p>
+                </div>
+              </div>
+
               {/* Education 1 */}
               <div className="relative mb-14 fade-in visible">
                 <div className="timeline-item"></div>
                 <div className="card rounded-2xl p-6 md:p-8 ml-6 md:ml-8 transition-all">
                   <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
                     <div>
-                      <span className="text-xs font-bold uppercase inline-block mb-1">
-                        Higher Education
+                      <span className="text-xs font-bold uppercase inline-block mb-1 text-[#5b6172]">
+                        {language === 'id' ? 'Pendidikan Tinggi' : 'Higher Education'}
                       </span>
                       <h3 className="text-xl md:text-2xl font-black text-text tracking-tight">
                         {t('edu1_title')}
