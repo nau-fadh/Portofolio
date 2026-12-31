@@ -75,7 +75,7 @@ const Skills: React.FC = () => {
         {/* Lusion-style Asymmetric Statement Header */}
         <div className="mb-16 sm:mb-20 pb-8 border-b border-gray-500/15">
           <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
-            {language === 'id' ? '02 // KAPABILITAS & TEKNOLOGI' : '02 // CAPABILITIES & STACK'}
+            {language === 'id' ? 'KAPABILITAS & TEKNOLOGI' : 'CAPABILITIES & STACK'}
           </span>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] text-text leading-[1.02]">

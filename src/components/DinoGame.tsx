@@ -444,7 +444,7 @@ const DinoGame: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-10">
           <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
-            {language === 'id' ? '06 // ISTIRAHAT SEJENAK' : '06 // TAKE A BREAK'}
+            {language === 'id' ? 'ISTIRAHAT SEJENAK' : 'TAKE A BREAK'}
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] text-text">
             {t('arcade_title_1')} <span className="gradient-text">{t('arcade_title_2')}</span>

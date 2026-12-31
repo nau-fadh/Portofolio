@@ -95,7 +95,7 @@ const ApiSimulator: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
           <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
-            {language === 'id' ? '05 // SIMULASI WEB API' : '05 // WEB API SIMULATION'}
+            {language === 'id' ? 'SIMULASI WEB API' : 'WEB API SIMULATION'}
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.03em] text-text">
             {t('sim_title_1')} <span className="gradient-text">{t('sim_title_2')}</span>
