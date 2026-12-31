@@ -16,22 +16,20 @@ const Experience: React.FC = () => {
   const currentLang: 'id' | 'en' = language === 'id' ? 'id' : 'en';
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-opacity-20" style={{ backgroundColor: 'rgba(22, 33, 62, 0.2)' }}>
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="experience" className="py-20 sm:py-28 relative overflow-hidden px-5 sm:px-8 lg:px-12">
+      <div className="w-full max-w-[1440px] mx-auto relative z-10">
 
-        {/* HEADER SECTION (AWWWARDS EDITORIAL STYLE) */}
-        <div className="mb-16 border-b border-gray-500/15 pb-8">
-          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-primary mb-3">
-            <span>{'04 // PROFESSIONAL CHRONOLOGY'}</span>
-            <span className="hidden sm:inline text-gray-400">2021 — 2026 · REMOTION STORY</span>
-          </div>
+        {/* LUSION-STYLE EDITORIAL HEADER */}
+        <div className="mb-16 pb-8 border-b border-gray-500/15">
+          <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
+            {'04 // PROFESSIONAL CHRONOLOGY · 2021 — 2026'}
+          </span>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="fade-in visible">
-              <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text uppercase">
-                {t('exp_section_title_1')} <span className="gradient-text">{t('exp_section_title_2')}</span>
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] text-text leading-[1.02]">
+              {t('exp_section_title_1')}{' '}
+              <span className="gradient-text">{t('exp_section_title_2')}</span>
+            </h2>
+            <p className="max-w-md text-xs sm:text-sm leading-relaxed opacity-65 md:text-right">
               {t('exp_section_description')}
             </p>
           </div>

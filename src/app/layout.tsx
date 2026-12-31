@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} light h-full antialiased`}>
       <head>
         <link
           rel="stylesheet"
@@ -34,10 +34,14 @@ export default function RootLayout({
               (function() {
                 try {
                   var savedTheme = localStorage.getItem('theme');
-                  if (savedTheme === 'light') {
-                    document.documentElement.classList.add('light');
+                  var root = document.documentElement;
+                  root.classList.remove('light', 'ocean', 'dark-mode');
+                  if (savedTheme === 'dark') {
+                    root.classList.add('dark-mode');
+                  } else if (savedTheme === 'ocean') {
+                    root.classList.add('ocean');
                   } else {
-                    document.documentElement.classList.remove('light');
+                    root.classList.add('light');
                   }
                 } catch (e) {}
               })();

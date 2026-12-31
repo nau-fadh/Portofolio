@@ -4,14 +4,12 @@ import React from 'react';
 import {
   AbsoluteFill,
   Easing,
-  Sequence,
   interpolate,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-
-import { IntroTheme, REMOTION_PALETTES } from './remotionTheme';
+import { IntroTheme } from './remotionTheme';
 
 export type { IntroTheme };
 
@@ -20,27 +18,29 @@ export interface PortfolioIntroProps {
   language: 'id' | 'en';
 }
 
-const ROLES = [
-  'FULLSTACK DEVELOPER',
-  'API ENGINEER',
-  '.NET SPECIALIST',
-];
-
 export const PortfolioIntroComposition: React.FC<PortfolioIntroProps> = ({
-  theme,
   language,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const palette = REMOTION_PALETTES[theme] || REMOTION_PALETTES.dark;
 
-  // Global intro fade-in and subtle outro scale/fade
-  const introOpacity = interpolate(frame, [0, 10], [0, 1], {
+  // Counter goes 0 -> 100 smoothly from frame 0 to frame 78
+  const rawProgress = interpolate(frame, [0, 78], [0, 100], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.cubic),
+  });
+  const counterText = String(Math.round(rawProgress)).padStart(3, '0');
+
+  // Bar morph phase at the end (frame 76 -> 104): horizontal bar folds slightly & NF mark locks in
+  const morphSpring = spring({
+    frame: Math.max(0, frame - 74),
+    fps,
+    config: { damping: 16, stiffness: 140, mass: 0.85 },
   });
 
-  const outroProgress = interpolate(
+  // Final white wipe reveal out
+  const exitProgress = interpolate(
     frame,
     [durationInFrames - 18, durationInFrames],
     [0, 1],
@@ -51,374 +51,230 @@ export const PortfolioIntroComposition: React.FC<PortfolioIntroProps> = ({
     }
   );
 
-  const stageScale = interpolate(outroProgress, [0, 1], [1, 1.04]);
-  const stageOpacity = interpolate(outroProgress, [0, 1], [1, 0]);
-
-  // Ambient glow pulse
-  const glowScale = interpolate(frame, [0, 50, 110], [0.65, 1.12, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
-
-  // Grid reveal
-  const gridOpacity = interpolate(frame, [2, 24], [0, 1], {
+  // Subtle cobalt accent glow behind the monogram at 100%
+  const glowOpacity = interpolate(frame, [68, 88, 105], [0, 0.75, 0.35], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  // Watermark typography drift
-  const watermarkX = interpolate(frame, [0, durationInFrames], [40, -25]);
-  const watermarkOpacity = interpolate(frame, [10, 35], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-
-  // Emblem & brackets animation
-  const emblemSpring = spring({
-    frame: frame - 6,
-    fps,
-    config: { damping: 14, stiffness: 130, mass: 0.8 },
-  });
-
-  const orbitRotation = interpolate(frame, [0, durationInFrames], [0, 160]);
-
-  // Name reveal
-  const nameSpring = spring({
-    frame: frame - 20,
-    fps,
-    config: { damping: 16, stiffness: 120, mass: 0.9 },
-  });
-
-  const lineWidth = interpolate(frame, [30, 62], [0, 100], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.exp),
-  });
-
-  // Progress & boot status
-  const loadingPercent = Math.round(
-    interpolate(frame, [0, durationInFrames - 16], [0, 100], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-      easing: Easing.inOut(Easing.quad),
-    })
-  );
-
-  const bootSteps = [
-    { threshold: 0, label: language === 'id' ? 'MEMUAT KERNEL UI...' : 'INITIALIZING UI KERNEL...' },
-    { threshold: 28, label: language === 'id' ? 'MENYELARASKAN MODUL .NET & API...' : 'SYNCING .NET & API MODULES...' },
-    { threshold: 60, label: language === 'id' ? 'MENYIAPKAN KANVAS INTERAKTIF...' : 'MOUNTING INTERACTIVE CANVAS...' },
-    { threshold: 88, label: language === 'id' ? 'SIAP DILUNCURKAN' : 'SYSTEM READY' },
-  ];
-
-  const currentBootLabel =
-    [...bootSteps].reverse().find((step) => frame >= step.threshold)?.label ||
-    bootSteps[0].label;
+  const barWidthPercent = interpolate(rawProgress, [0, 100], [4, 100]);
+  const barVerticalBend = interpolate(morphSpring, [0, 1], [0, 1]);
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: palette.bg,
+        backgroundColor: '#000000',
         fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-        color: palette.text,
+        color: '#ffffff',
         overflow: 'hidden',
-        opacity: introOpacity * stageOpacity,
-        transform: `scale(${stageScale})`,
       }}
     >
-      {/* Subtle Blueprint Grid */}
-      <AbsoluteFill
-        style={{
-          opacity: gridOpacity,
-          backgroundImage: `
-            linear-gradient(to right, ${palette.grid} 1px, transparent 1px),
-            linear-gradient(to bottom, ${palette.grid} 1px, transparent 1px)
-          `,
-          backgroundSize: '48px 48px',
-        }}
-      />
-
-      {/* Radial Ambient Glow */}
+      {/* Subtle Cobalt-Cyan Radial Bloom when reaching 100 */}
       <AbsoluteFill
         style={{
           alignItems: 'center',
           justifyContent: 'center',
           pointerEvents: 'none',
+          opacity: glowOpacity,
         }}
       >
         <div
           style={{
-            width: 680,
-            height: 680,
+            width: 520,
+            height: 520,
             borderRadius: '50%',
-            background: `radial-gradient(circle, ${palette.primary}26 0%, ${palette.secondary}18 38%, transparent 72%)`,
-            transform: `scale(${glowScale})`,
-            filter: 'blur(24px)',
+            background:
+              'radial-gradient(circle, rgba(30,59,255,0.42) 0%, rgba(6,182,212,0.16) 45%, transparent 72%)',
+            filter: 'blur(42px)',
           }}
         />
       </AbsoluteFill>
 
-      {/* Giant Watermark Background Typography */}
+      {/* Top Minimal Metadata */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 44,
+          left: 56,
+          right: 56,
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: 13,
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          letterSpacing: '0.2em',
+          color: 'rgba(255,255,255,0.52)',
+          textTransform: 'uppercase',
+        }}
+      >
+        <span>NAUFAL FADHLURROHMAN</span>
+        <span>{language === 'id' ? 'EDISI 2026' : 'EDITION 2026'}</span>
+      </div>
+
+      {/* Center Thick Lusion-style Progress Bar -> Monogram Lockup */}
       <AbsoluteFill
         style={{
           alignItems: 'center',
           justifyContent: 'center',
-          pointerEvents: 'none',
-          opacity: watermarkOpacity,
         }}
       >
         <div
           style={{
-            fontSize: 190,
-            fontWeight: 900,
-            letterSpacing: '0.08em',
-            color: palette.watermark,
-            transform: `translateX(${watermarkX}px)`,
-            whiteSpace: 'nowrap',
-            userSelect: 'none',
-          }}
-        >
-          PORTOFOLIO
-        </div>
-      </AbsoluteFill>
-
-      {/* Main Center Stage */}
-      <AbsoluteFill
-        style={{
-          padding: '56px 72px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-        }}
-      >
-        {/* Top Metadata Bar */}
-        <div
-          style={{
+            position: 'relative',
+            width: 420,
+            height: 160,
             display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontSize: 16,
-            fontFamily: 'monospace',
-            letterSpacing: '0.2em',
-            color: palette.muted,
-            opacity: interpolate(frame, [4, 20], [0, 0.85], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            }),
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: '50%',
-                backgroundColor: palette.primary,
-                boxShadow: `0 0 14px ${palette.primary}`,
-                display: 'inline-block',
-              }}
-            />
-            <span>NAUFAL.FADHLURROHMAN</span>
-          </div>
-          <span>EDITION 2026</span>
-        </div>
-
-        {/* Center Hero Kinetic Sequence */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 28,
           }}
         >
-          {/* Animated Monogram Badge */}
+          {/* Horizontal Bar Track */}
           <div
             style={{
-              position: 'relative',
-              width: 112,
-              height: 112,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transform: `scale(${emblemSpring})`,
+              width: 340,
+              height: 18,
+              backgroundColor: 'rgba(255,255,255,0.12)',
+              overflow: 'hidden',
+              borderRadius: 2,
+              transform: `scaleX(${interpolate(barVerticalBend, [0, 1], [1, 0.28])}) rotate(${interpolate(barVerticalBend, [0, 1], [0, -90])}deg) translateY(${interpolate(barVerticalBend, [0, 1], [0, -56])}px)`,
+              opacity: interpolate(barVerticalBend, [0.55, 1], [1, 0]),
             }}
           >
-            {/* Outer Orbital Ring */}
             <div
               style={{
-                position: 'absolute',
-                inset: 0,
-                borderRadius: '28px',
-                border: `2px dashed ${palette.primary}66`,
-                transform: `rotate(${orbitRotation}deg)`,
+                width: `${barWidthPercent}%`,
+                height: '100%',
+                background:
+                  rawProgress > 82
+                    ? 'linear-gradient(90deg, #ffffff 0%, #1e3bff 70%, #06b6d4 100%)'
+                    : '#ffffff',
               }}
             />
-            {/* Inner Core Card */}
+          </div>
+
+          {/* Morphing NF Mark appearing as bar bends into monogram */}
+          <div
+            style={{
+              position: 'absolute',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 18,
+              opacity: interpolate(morphSpring, [0.15, 0.85], [0, 1]),
+              transform: `scale(${interpolate(morphSpring, [0, 1], [0.82, 1])}) translateY(${interpolate(morphSpring, [0, 1], [18, 0])}px)`,
+            }}
+          >
             <div
               style={{
-                width: 84,
-                height: 84,
-                borderRadius: '22px',
-                background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`,
+                width: 68,
+                height: 68,
+                borderRadius: 16,
+                background: 'linear-gradient(135deg, #1e3bff 0%, #06b6d4 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: `0 16px 40px ${palette.primary}40`,
-                fontSize: 30,
+                fontSize: 28,
                 fontWeight: 900,
+                letterSpacing: '-0.05em',
                 color: '#ffffff',
-                letterSpacing: '-0.04em',
+                boxShadow: '0 0 42px rgba(30,59,255,0.55)',
               }}
             >
               NF
             </div>
-          </div>
-
-          {/* Main Name Typography */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 14,
-              overflow: 'hidden',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 64,
-                fontWeight: 900,
-                letterSpacing: '-0.03em',
-                textAlign: 'center',
-                lineHeight: 1.05,
-                transform: `translateY(${interpolate(nameSpring, [0, 1], [44, 0])}px)`,
-                opacity: interpolate(nameSpring, [0, 1], [0, 1]),
-              }}
-            >
-              NAUFAL FADHLURROHMAN
-            </div>
-
-            {/* Expanding Gradient Underline */}
-            <div
-              style={{
-                width: 340,
-                height: 4,
-                borderRadius: 999,
-                backgroundColor: `${palette.muted}25`,
-                overflow: 'hidden',
-              }}
-            >
-              <div
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <span
                 style={{
-                  width: `${lineWidth}%`,
-                  height: '100%',
-                  background: `linear-gradient(90deg, ${palette.primary}, ${palette.secondary}, ${palette.accent})`,
-                  borderRadius: 999,
+                  fontSize: 26,
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  color: '#ffffff',
+                  lineHeight: 1,
                 }}
-              />
+              >
+                NAUFAL.DEV
+              </span>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                  letterSpacing: '0.18em',
+                  color: 'rgba(255,255,255,0.55)',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {language === 'id' ? 'SIAP DILUNCURKAN' : 'SYSTEM READY'}
+              </span>
             </div>
-          </div>
-
-          {/* Staggered Role Pills */}
-          <Sequence from={32} layout="none">
-            <div
-              style={{
-                display: 'flex',
-                gap: 16,
-                flexWrap: 'wrap',
-                justifyContent: 'center',
-              }}
-            >
-              {ROLES.map((role, index) => {
-                const pillProgress = spring({
-                  frame: Math.max(0, frame - 34 - index * 6),
-                  fps,
-                  config: { damping: 15, stiffness: 150 },
-                });
-                return (
-                  <div
-                    key={role}
-                    style={{
-                      padding: '10px 20px',
-                      borderRadius: 999,
-                      backgroundColor: `${palette.surface}`,
-                      border: `1px solid ${palette.primary}40`,
-                      color: index === 0 ? palette.primary : palette.text,
-                      fontSize: 15,
-                      fontWeight: 700,
-                      letterSpacing: '0.1em',
-                      opacity: interpolate(pillProgress, [0, 1], [0, 1]),
-                      transform: `translateY(${interpolate(
-                        pillProgress,
-                        [0, 1],
-                        [18, 0]
-                      )}px) scale(${interpolate(pillProgress, [0, 1], [0.92, 1])})`,
-                      boxShadow: `0 8px 24px rgba(0,0,0,0.12)`,
-                    }}
-                  >
-                    {role}
-                  </div>
-                );
-              })}
-            </div>
-          </Sequence>
-        </div>
-
-        {/* Bottom Progress & Boot Telemetry */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 12,
-            width: '100%',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              fontFamily: 'monospace',
-              fontSize: 15,
-              letterSpacing: '0.08em',
-            }}
-          >
-            <span style={{ color: palette.muted }}>{currentBootLabel}</span>
-            <span
-              style={{
-                color: palette.primary,
-                fontWeight: 800,
-                fontSize: 18,
-              }}
-            >
-              {loadingPercent}%
-            </span>
-          </div>
-
-          <div
-            style={{
-              width: '100%',
-              height: 6,
-              borderRadius: 999,
-              backgroundColor: `${palette.muted}25`,
-              overflow: 'hidden',
-            }}
-          >
-            <div
-              style={{
-                width: `${loadingPercent}%`,
-                height: '100%',
-                borderRadius: 999,
-                background: `linear-gradient(90deg, ${palette.primary}, ${palette.secondary})`,
-                boxShadow: `0 0 18px ${palette.primary}80`,
-              }}
-            />
           </div>
         </div>
       </AbsoluteFill>
+
+      {/* Giant Bottom-Left Odometer Counter (Signature Lusion Detail) */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 48,
+          bottom: 24,
+          display: 'flex',
+          alignItems: 'baseline',
+          gap: 12,
+        }}
+      >
+        <span
+          style={{
+            fontSize: 124,
+            fontWeight: 800,
+            lineHeight: 0.9,
+            letterSpacing: '-0.06em',
+            color: 'rgba(255,255,255,0.18)',
+            fontVariantNumeric: 'tabular-nums',
+          }}
+        >
+          {counterText}
+        </span>
+        <span
+          style={{
+            fontSize: 13,
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            letterSpacing: '0.16em',
+            color: 'rgba(255,255,255,0.45)',
+            textTransform: 'uppercase',
+            marginBottom: 18,
+          }}
+        >
+          {rawProgress >= 100
+            ? language === 'id'
+              ? 'SELESAI'
+              : 'LOADED'
+            : language === 'id'
+            ? 'MEMUAT'
+            : 'LOADING'}
+        </span>
+      </div>
+
+      {/* Bottom-Right Subtle Corner Registration Marks */}
+      <div
+        style={{
+          position: 'absolute',
+          right: 56,
+          bottom: 44,
+          fontSize: 14,
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          color: 'rgba(255,255,255,0.38)',
+          letterSpacing: '0.18em',
+        }}
+      >
+        + &nbsp; FULLSTACK / .NET / 3D
+      </div>
+
+      {/* White Curtain Wipe Transition matching Lusion's Black -> White reveal */}
+      <AbsoluteFill
+        style={{
+          backgroundColor: '#f2f3fa',
+          transform: `translateY(${interpolate(exitProgress, [0, 1], [100, 0])}%)`,
+          pointerEvents: 'none',
+        }}
+      />
     </AbsoluteFill>
   );
 };

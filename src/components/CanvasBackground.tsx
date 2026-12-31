@@ -40,7 +40,7 @@ const CanvasBackground: React.FC = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       const isLight = document.documentElement.classList.contains('light');
-      ctx.fillStyle = isLight ? "rgba(0, 119, 182, 0.08)" : "rgba(76, 201, 240, 0.15)";
+      ctx.fillStyle = isLight ? "rgba(30, 59, 255, 0.09)" : "rgba(76, 201, 240, 0.14)";
 
       particles.forEach((p) => {
         p.y += p.z * 0.5;

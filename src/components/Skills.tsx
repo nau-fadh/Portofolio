@@ -70,21 +70,19 @@ const Skills: React.FC = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
-
-        <div className="mb-16 border-b border-gray-500/15 pb-8">
-          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-primary mb-3">
-            <span>{'02 // CAPABILITIES & STACK MATRIX'}</span>
-            <span className="hidden sm:inline text-gray-400">FULLSTACK · .NET · CLOUD</span>
-          </div>
+    <section id="skills" className="py-20 sm:py-28 relative overflow-hidden px-5 sm:px-8 lg:px-12">
+      <div className="w-full max-w-[1440px] mx-auto relative z-10">
+        {/* Lusion-style Asymmetric Statement Header */}
+        <div className="mb-16 sm:mb-20 pb-8 border-b border-gray-500/15">
+          <span className="block text-[11px] font-mono uppercase tracking-[0.2em] opacity-55 mb-3">
+            {'02 // CAPABILITIES & STACK'}
+          </span>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="fade-in visible">
-              <h2 className="text-4xl md:text-5xl font-black tracking-tight text-text uppercase">
-                {t('skills_title_1')} <span className="gradient-text">{t('skills_title_2')}</span>
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed opacity-70 fade-in visible text-gray-400">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] text-text leading-[1.02]">
+              {t('skills_title_1')}{' '}
+              <span className="gradient-text">{t('skills_title_2')}</span>
+            </h2>
+            <p className="max-w-md text-xs sm:text-sm leading-relaxed opacity-65 md:text-right">
               {t('skills_description')}
             </p>
           </div>

@@ -10,13 +10,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
 const FPS = 30;
-const DURATION_IN_FRAMES = 115; // ~3.83s
-
-const BACKDROP_COLORS: Record<IntroTheme, string> = {
-  dark: '#1a1a2e',
-  light: '#f3f4f6',
-  ocean: '#0a192f',
-};
+const DURATION_IN_FRAMES = 108; // ~3.6s brisk Lusion-style boot
 
 const emptySubscribe = () => () => {};
 
@@ -42,18 +36,16 @@ export const RemotionPreloader: React.FC = () => {
 
     setTimeout(() => {
       setIsDone(true);
-    }, 550);
+    }, 450);
   }, []);
 
   useEffect(() => {
-    // Prevent background scrolling while intro plays
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Safety fallback timer in case browser pauses rAF in a background tab
     const safetyTimer = setTimeout(() => {
       finishPreloader();
-    }, (DURATION_IN_FRAMES / FPS) * 1000 + 800);
+    }, (DURATION_IN_FRAMES / FPS) * 1000 + 700);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -70,14 +62,12 @@ export const RemotionPreloader: React.FC = () => {
     };
   }, [finishPreloader]);
 
-  // Unlock body scroll as soon as exit animation begins
   useEffect(() => {
     if (isExiting) {
       document.body.style.overflow = '';
     }
   }, [isExiting]);
 
-  // Attach Remotion Player ended listener once mounted on client
   useEffect(() => {
     if (!isClient) return;
     const player = playerRef.current;
@@ -95,23 +85,20 @@ export const RemotionPreloader: React.FC = () => {
 
   if (isDone) return null;
 
-  const currentTheme: IntroTheme = theme || 'dark';
+  const currentTheme: IntroTheme = theme || 'light';
   const currentLang: 'id' | 'en' = language === 'id' ? 'id' : 'en';
-  const backdropColor = BACKDROP_COLORS[currentTheme] || BACKDROP_COLORS.dark;
 
   return (
     <div
       aria-label="Portfolio Loading Intro"
       role="status"
-      style={{ backgroundColor: backdropColor }}
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isExiting
-          ? 'opacity-0 -translate-y-3 scale-[1.02] pointer-events-none'
-          : 'opacity-100 translate-y-0 scale-100'
+      style={{ backgroundColor: '#000000' }}
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden transition-opacity duration-500 ease-out ${
+        isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Remotion Composition Player Stage */}
-      <div className="w-full max-w-6xl px-2 sm:px-6 flex items-center justify-center">
+      {/* Full-bleed Remotion Composition */}
+      <div className="w-full h-full flex items-center justify-center">
         {isClient && (
           <Player
             ref={playerRef}
@@ -135,25 +122,22 @@ export const RemotionPreloader: React.FC = () => {
             acknowledgeRemotionLicense
             style={{
               width: '100%',
-              aspectRatio: '16 / 9',
-              backgroundColor: 'transparent',
+              height: '100%',
+              objectFit: 'cover',
+              backgroundColor: '#000000',
             }}
           />
         )}
       </div>
 
-      {/* Skip Intro Button */}
+      {/* Skip Intro Pill */}
       <button
         type="button"
         onClick={finishPreloader}
-        className={`fixed bottom-6 right-6 z-20 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer border backdrop-blur-md ${
-          currentTheme === 'light'
-            ? 'bg-white/80 hover:bg-white text-gray-800 border-gray-300 shadow-md'
-            : 'bg-white/10 hover:bg-white/20 text-white/90 border-white/15 shadow-lg'
-        }`}
+        className="fixed bottom-6 right-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer bg-white/10 hover:bg-[#1e3bff] text-white border border-white/15 backdrop-blur-md"
       >
-        <span>{currentLang === 'id' ? 'Lewati' : 'Skip Intro'}</span>
-        <i className="fas fa-forward text-[10px] opacity-80" />
+        <span>{currentLang === 'id' ? 'Lewati' : 'Skip'}</span>
+        <i className="fas fa-arrow-right text-[10px]" />
       </button>
     </div>
   );

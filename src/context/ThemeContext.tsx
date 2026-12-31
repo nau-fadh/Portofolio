@@ -15,31 +15,33 @@ const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
 const THEME_ORDER: Theme[] = ['dark', 'light', 'ocean'];
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // On client mount, sync state with html class
+    // On client mount, sync state with html class (default to Lusion white 'light' theme)
     const saved = localStorage.getItem('theme') as Theme | null;
     if (saved && THEME_ORDER.includes(saved)) {
       applyThemeClass(saved);
       setThemeState(saved);
     } else {
-      const isLight = document.documentElement.classList.contains('light');
+      const isDark = document.documentElement.classList.contains('dark-mode');
       const isOcean = document.documentElement.classList.contains('ocean');
-      setThemeState(isOcean ? 'ocean' : isLight ? 'light' : 'dark');
+      const initial: Theme = isOcean ? 'ocean' : isDark ? 'dark' : 'light';
+      applyThemeClass(initial);
+      setThemeState(initial);
     }
     setMounted(true);
   }, []);
 
   const applyThemeClass = (newTheme: Theme) => {
-    // Remove all theme classes first
-    document.documentElement.classList.remove('light', 'ocean');
-    // Add the appropriate class (dark is default - no class needed)
+    document.documentElement.classList.remove('light', 'ocean', 'dark-mode');
     if (newTheme === 'light') {
       document.documentElement.classList.add('light');
     } else if (newTheme === 'ocean') {
       document.documentElement.classList.add('ocean');
+    } else {
+      document.documentElement.classList.add('dark-mode');
     }
   };
 

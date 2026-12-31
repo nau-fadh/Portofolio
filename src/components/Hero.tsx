@@ -1,22 +1,23 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import IDCard from './IDCard';
 import ThreeHeroScene from './ThreeHeroScene';
 
-const MARQUEE_ITEMS = [
-  'FULLSTACK .NET SPECIALIST',
-  'THREE.JS WEBGL 3D',
-  'REMOTION MOTION ENGINE',
-  'ENTERPRISE API ARCHITECTURE',
-  'ASP.NET CORE & SQL SERVER',
-  'REACT 19 & NEXT.JS 16',
-  'AWWWARDS EDITORIAL SYSTEM',
-];
-
 const Hero: React.FC = () => {
   const { language, t } = useLanguage();
+  const { theme } = useTheme();
+  const [scrollDeg, setScrollDeg] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrollDeg(window.scrollY * 0.28);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleDownloadResume = () => {
     const link = document.createElement('a');
@@ -37,7 +38,7 @@ const Hero: React.FC = () => {
     const contactSection = document.getElementById('contact');
     if (contactSection) {
       window.scrollTo({
-        top: contactSection.offsetTop - 78,
+        top: contactSection.offsetTop - 72,
         behavior: 'smooth',
       });
     }
@@ -48,97 +49,152 @@ const Hero: React.FC = () => {
     const projectsSection = document.getElementById('projects');
     if (projectsSection) {
       window.scrollTo({
-        top: projectsSection.offsetTop - 40,
+        top: projectsSection.offsetTop - 56,
         behavior: 'smooth',
       });
     }
   };
 
+  const isLight = theme === 'light';
+
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col justify-between relative overflow-hidden bg-opacity-30 border-b border-gray-500/15"
+      className="min-h-screen flex flex-col justify-between relative pt-24 sm:pt-28 pb-10 px-4 sm:px-8 lg:px-12"
     >
-      {/* Interactive Three.js 3D WebGL Gyroscopic Sculpture */}
-      <ThreeHeroScene />
+      <div className="w-full max-w-[1440px] mx-auto flex flex-col gap-6 sm:gap-8">
+        {/* TOP EDITORIAL HEADLINE (Above the framed 3D stage, Lusion signature) */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-3xl">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.04em] leading-[1.02] text-text">
+              {language === 'id' ? (
+                <>
+                  Sistem fullstack &amp;{' '}
+                  <span className="gradient-text">pengalaman digital</span> yang
+                  presisi.
+                </>
+              ) : (
+                <>
+                  We engineer <span className="gradient-text">scalable</span>{' '}
+                  web &amp; .NET experiences.
+                </>
+              )}
+            </h1>
+          </div>
 
-      <div className="container mx-auto px-6 relative z-10 flex-grow flex flex-col justify-between pt-8 pb-24 md:pb-28">
-        {/* TOP ROW: Editorial Metadata Bar */}
-        <div className="flex justify-between items-center w-full pb-4 border-b border-gray-500/15 text-[11px] font-mono uppercase tracking-widest">
-          <span className="opacity-60 font-semibold">
-            01 / {t('hero_top_left')}
-          </span>
-          <span className="px-2 py-0.5 rounded bg-card-bg border border-gray-500/20 font-bold opacity-80">
-            2026
-          </span>
-        </div>
-
-        {/* MIDDLE ROW: Three.js 3D Backdrop + Big Editorial Typography + Physics ID Card */}
-        <div className="relative w-full flex justify-center items-center my-auto flex-grow h-[430px] md:h-[520px]">
-          {/* Giant Background Text */}
-          <h1 className="giant-bg-text select-none">
-            {language === 'id' ? 'PORTOFOLIO' : 'PORTFOLIO'}
-          </h1>
-
-          {/* Interactive Physics ID Card */}
-          <IDCard />
-        </div>
-
-        {/* BOTTOM ROW: Editorial Split Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end w-full pt-6 border-t border-gray-500/15">
-          {/* Left Column (6 cols): Editorial Statement & CTAs */}
-          <div className="md:col-span-6 space-y-4 max-w-lg">
-            <p className="text-xs md:text-sm leading-relaxed opacity-75">
+          <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3 lg:max-w-xs lg:text-right">
+            <p className="text-xs sm:text-sm leading-relaxed opacity-70">
               {t('hero_description')}
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <a
                 href="#contact"
                 onClick={handleContactClick}
-                className="cta-primary py-2.5 px-5 text-xs rounded-xl cursor-pointer inline-flex items-center gap-2"
+                className="cta-primary py-2.5 px-5 text-xs rounded-full cursor-pointer inline-flex items-center gap-2"
               >
                 <span>{t('hero_contact')}</span>
-                <i className="fas fa-arrow-up-right-from-square text-[10px]" />
+                <i className="fas fa-arrow-right text-[10px]" />
               </a>
               <button
+                type="button"
                 onClick={handleDownloadResume}
-                className="cta-ghost py-2.5 px-4 text-xs rounded-xl cursor-pointer"
+                className="cta-ghost py-2.5 px-4 text-xs rounded-full cursor-pointer"
               >
-                <i className="fas fa-download mr-1.5" />
+                <i className="fas fa-download mr-1" />
                 {language === 'id' ? 'Unduh CV' : 'Resume'}
               </button>
-              <a
-                href="#projects"
-                onClick={handleProjectsClick}
-                className="py-2.5 px-4 text-xs rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/15 text-primary font-bold transition-all cursor-pointer inline-flex items-center gap-1.5"
-              >
-                <i className="fas fa-film text-[10px]" />
-                <span>{language === 'id' ? 'Karya & Remotion' : 'Works & Remotion'}</span>
-              </a>
             </div>
           </div>
+        </div>
 
-          {/* Right Column (6 cols): Name & Role Display */}
-          <div className="md:col-span-6 text-left md:text-right space-y-1.5">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-text">
-              Naufal Fadhlurrohman
-            </h2>
-            <p className="gradient-text font-bold text-xs sm:text-sm md:text-base tracking-wider uppercase font-mono">
-              Fullstack Developer / API Engineer / .NET Specialist
-            </p>
+        {/* FRAMED DARK 3D STAGE (Lusion's iconic rounded viewport window inside white margin) */}
+        <div
+          className={`relative w-full h-[460px] sm:h-[520px] lg:h-[560px] rounded-[24px] sm:rounded-[30px] overflow-hidden flex items-center justify-center ${
+            isLight
+              ? 'bg-[#0b0d14] shadow-[0_30px_80px_rgba(17,19,24,0.16)]'
+              : 'bg-[#080a10] border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)]'
+          }`}
+        >
+          {/* Ambient radial glow inside dark stage */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(circle at 24% 68%, rgba(30,59,255,0.22) 0%, transparent 48%), radial-gradient(circle at 78% 30%, rgba(6,182,212,0.14) 0%, transparent 46%)',
+            }}
+          />
+
+          {/* Three.js Sculptural Floating Shapes */}
+          <ThreeHeroScene />
+
+          {/* Oversized Low-Contrast Display Wordmark behind ID Card */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
+          >
+            <span className="text-[clamp(4.5rem,14vw,11.5rem)] font-black tracking-[-0.05em] uppercase text-white/[0.045] whitespace-nowrap">
+              {language === 'id' ? 'PORTOFOLIO' : 'PORTFOLIO'}
+            </span>
+          </div>
+
+          {/* Center Interactive Physics ID Card */}
+          <div className="relative z-10 flex items-center justify-center w-full h-full">
+            <IDCard />
+          </div>
+
+          {/* Subtle Bottom Inside Stage Metadata */}
+          <div className="absolute bottom-5 left-6 right-6 z-20 flex items-end justify-between pointer-events-none text-white">
+            <div className="hidden sm:block">
+              <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-white/50">
+                {language === 'id' ? 'REKAYASA & DESAIN' : 'ENGINEER & BUILDER'}
+              </span>
+              <span className="text-sm font-bold tracking-tight">
+                Naufal Fadhlurrohman
+              </span>
+            </div>
+            <a
+              href="#projects"
+              onClick={handleProjectsClick}
+              className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#1e3bff] border border-white/15 backdrop-blur-md text-[11px] font-mono font-bold uppercase tracking-widest text-white transition-all cursor-pointer"
+            >
+              <i className="fas fa-play text-[9px]" />
+              <span>{language === 'id' ? 'Lihat Karya' : 'Explore Work'}</span>
+            </a>
           </div>
         </div>
-      </div>
 
-      {/* Awwwards Kinetic Marquee Ticker Strip */}
-      <div className="relative z-10 w-full border-t border-gray-500/15 bg-card-bg/50 backdrop-blur-md py-2.5 overflow-hidden select-none">
-        <div className="awwwards-marquee-track flex items-center whitespace-nowrap gap-8 text-[11px] font-mono font-bold tracking-[0.2em] uppercase opacity-75">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span key={idx} className="inline-flex items-center gap-8">
-              <span>{item}</span>
-              <span className="text-primary">✦</span>
-            </span>
-          ))}
+        {/* LUSION 4-COLUMN REGISTRATION CROSSHAIR BAR */}
+        <div className="w-full flex items-center justify-between pt-2 text-[11px] font-mono uppercase tracking-[0.2em]">
+          <span
+            className="crosshair-mark"
+            style={{ transform: `rotate(${scrollDeg}deg)` }}
+          >
+            +
+          </span>
+          <span
+            className="crosshair-mark hidden sm:inline-flex"
+            style={{ transform: `rotate(${-scrollDeg}deg)` }}
+          >
+            +
+          </span>
+          <span className="opacity-55 font-semibold tracking-[0.24em]">
+            {language === 'id'
+              ? 'GULIR UNTUK MENJELAJAH'
+              : 'SCROLL TO EXPLORE'}
+          </span>
+          <span
+            className="crosshair-mark hidden sm:inline-flex"
+            style={{ transform: `rotate(${scrollDeg}deg)` }}
+          >
+            +
+          </span>
+          <span
+            className="crosshair-mark"
+            style={{ transform: `rotate(${-scrollDeg}deg)` }}
+          >
+            +
+          </span>
         </div>
       </div>
     </section>
